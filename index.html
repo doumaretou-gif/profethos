@@ -1,0 +1,3126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2d1b69">
+<meta name="description" content="Proféthos — Assistant pédagogique savant propulsé par l'intelligence artificielle. Recherche web en temps réel, séquences pédagogiques, savoir universel.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Proféthos">
+<link rel="manifest" href="./manifest.json">
+<title>Proféthos — L'Assistant Pédagogique Savant</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ═══════════════════════════════════════════════════
+   PROFÉTHOS — Palette savante : encre · or · parchemin
+   bleu nuit · violet profond · ardoise · blanc cassé
+═══════════════════════════════════════════════════ */
+:root {
+  /* Couleurs principales */
+  --encre:        #0d1120;
+  --nuit:         #111827;
+  --abyssal:      #1a1035;
+  --profond:      #1e1b4b;
+  --indigo:       #312e81;
+  --violet:       #4c1d95;
+  --améthyste:    #6d28d9;
+  --lilas:        #8b5cf6;
+  --parme:        #a78bfa;
+  --lavande:      #c4b5fd;
+  --brume:        #ede9fe;
+  --pâle:         #f5f3ff;
+
+  /* Neutres & papier */
+  --brouillard:   #f0f2f8;
+  --argent:       #dce1ee;
+  --ardoise:      #8898b3;
+  --acier:        #566680;
+  --fumée:        #f7f8fc;
+  --blanc:        #ffffff;
+  --parchemin:    #fdfcf8;
+
+  /* Or & accents */
+  --or:           #c9a84c;
+  --or-clair:     #e8c96a;
+  --or-pâle:      #fef3c7;
+
+  /* Texte */
+  --texte:        #141c2e;
+  --texte-doux:   #3d4f6b;
+  --texte-fin:    #6b7f9e;
+
+  /* Ombres */
+  --ombre-xs: 0 1px 3px rgba(13,17,32,.08);
+  --ombre-sm: 0 2px 10px rgba(13,17,32,.11);
+  --ombre-md: 0 6px 28px rgba(13,17,32,.15);
+  --ombre-lg: 0 16px 56px rgba(13,17,32,.22);
+
+  --rayon-sm: 6px;
+  --rayon-md: 10px;
+  --rayon-lg: 14px;
+
+  --largeur-sidebar: 268px;
+  --hauteur-header:  68px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  font-family: 'Jost', system-ui, sans-serif;
+  background: var(--brouillard);
+  color: var(--texte);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* ═══════════════════════════════════════
+   TOPBAR — Ciel nocturne & or
+═══════════════════════════════════════ */
+.topbar {
+  height: var(--hauteur-header);
+  background: linear-gradient(108deg,
+    var(--encre) 0%,
+    var(--abyssal) 35%,
+    var(--profond) 65%,
+    var(--indigo) 100%);
+  display: flex; align-items: center;
+  padding: 0 28px; gap: 18px;
+  position: sticky; top: 0; z-index: 200;
+  box-shadow: 0 2px 24px rgba(76,29,149,.45);
+  border-bottom: 1px solid rgba(196,181,253,.1);
+}
+.topbar::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201,168,76,.35), transparent);
+}
+
+/* Logo Proféthos */
+.logo { display: flex; align-items: center; gap: 14px; text-decoration: none; flex-shrink: 0; }
+.logo-embleme {
+  width: 44px; height: 44px;
+  background: linear-gradient(135deg, var(--or) 0%, var(--or-clair) 100%);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'IM Fell English', serif;
+  font-size: 24px; font-weight: 400;
+  color: var(--encre);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 4px 20px rgba(201,168,76,.5);
+  letter-spacing: -1px;
+  flex-shrink: 0;
+}
+.logo-texte { display: flex; flex-direction: column; }
+.logo-nom {
+  font-family: 'IM Fell English', serif;
+  font-size: 24px; font-weight: 400;
+  color: var(--blanc);
+  letter-spacing: .5px;
+  line-height: 1;
+}
+.logo-nom em { font-style: italic; color: var(--or-clair); }
+.logo-devise {
+  font-family: 'Crimson Pro', serif;
+  font-size: 11px; font-style: italic;
+  color: rgba(196,181,253,.6);
+  letter-spacing: 1.2px;
+  margin-top: 2px;
+}
+
+.topbar-espace { flex: 1; }
+
+.badge-live {
+  display: flex; align-items: center; gap: 7px;
+  font-family: 'Jost', sans-serif;
+  font-size: 11px; font-weight: 400;
+  color: rgba(196,181,253,.75);
+  letter-spacing: .8px;
+  background: rgba(255,255,255,.05);
+  padding: 6px 13px; border-radius: 20px;
+  border: 1px solid rgba(196,181,253,.12);
+}
+.pulse {
+  width: 6px; height: 6px;
+  background: #34d399; border-radius: 50%;
+  animation: pulse-dot 2.2s infinite;
+}
+@keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.3;transform:scale(.7)} }
+
+.btn-installer {
+  font-family: 'Jost', sans-serif;
+  font-size: 12px; font-weight: 500;
+  color: var(--or-clair);
+  background: rgba(201,168,76,.12);
+  border: 1px solid rgba(201,168,76,.3);
+  padding: 7px 15px; border-radius: 20px;
+  cursor: pointer; transition: all .2s;
+  display: none; align-items: center; gap: 6px;
+  letter-spacing: .3px;
+}
+.btn-installer:hover { background: rgba(201,168,76,.22); }
+.btn-installer.visible { display: flex; }
+
+.menu-burger {
+  display: none; background: none; border: none;
+  color: var(--lavande); cursor: pointer; font-size: 20px; padding: 4px;
+}
+
+/* ═══════════════════════════════════════
+   STRUCTURE GÉNÉRALE
+═══════════════════════════════════════ */
+.coquille { display: flex; flex: 1; min-height: 0; }
+
+/* ═══════════════════════════════════════
+   SIDEBAR — Registre du savoir
+═══════════════════════════════════════ */
+.sidebar {
+  width: var(--largeur-sidebar);
+  background: var(--blanc);
+  border-right: 1px solid var(--argent);
+  display: flex; flex-direction: column;
+  flex-shrink: 0; overflow-y: auto;
+  transition: transform .28s cubic-bezier(.4,0,.2,1);
+}
+
+.sidebar-section { padding: 22px 16px 8px; }
+
+.sidebar-rubrique {
+  font-family: 'Jost', sans-serif;
+  font-size: 9.5px; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--ardoise); padding: 0 10px; margin-bottom: 8px;
+}
+
+.nav-entree {
+  display: flex; align-items: center; gap: 11px;
+  padding: 11px 12px;
+  border-radius: var(--rayon-sm);
+  cursor: pointer;
+  font-family: 'Jost', sans-serif;
+  font-size: 13.5px; font-weight: 400;
+  color: var(--acier);
+  transition: all .18s ease;
+  border: none; background: none; width: 100%;
+  text-align: left; margin-bottom: 2px;
+  letter-spacing: .2px;
+}
+.nav-entree:hover { background: var(--pâle); color: var(--indigo); }
+.nav-entree.active {
+  background: linear-gradient(90deg, var(--brume), var(--pâle));
+  color: var(--indigo); font-weight: 500;
+  box-shadow: inset 3px 0 0 var(--améthyste);
+}
+.nav-icone { font-size: 15px; flex-shrink: 0; opacity: .85; }
+.nav-compteur {
+  margin-left: auto;
+  font-size: 10px; font-weight: 600;
+  background: var(--indigo); color: white;
+  padding: 1px 7px; border-radius: 10px;
+  min-width: 18px; text-align: center;
+}
+
+.sidebar-separateur { height: 1px; background: var(--argent); margin: 12px 16px; }
+
+/* Historique sidebar */
+.sidebar-recents { flex: 1; padding: 0 16px 16px; overflow-y: auto; }
+.recent-item {
+  padding: 9px 10px;
+  border-radius: var(--rayon-sm);
+  cursor: pointer;
+  font-family: 'Jost', sans-serif;
+  font-size: 12px; color: var(--texte-doux);
+  transition: all .15s;
+  border: 1px solid transparent;
+  margin-bottom: 4px;
+  display: flex; align-items: center; gap: 9px;
+}
+.recent-item:hover { background: var(--pâle); border-color: var(--argent); }
+.recent-cat {
+  font-size: 9px; font-weight: 600; letter-spacing: .5px;
+  background: var(--indigo); color: white;
+  padding: 2px 7px; border-radius: 8px;
+  text-transform: uppercase; flex-shrink: 0;
+}
+.recent-q { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.recents-vide {
+  font-family: 'Crimson Pro', serif;
+  font-size: 13px; color: var(--ardoise);
+  text-align: center; padding: 20px 0; font-style: italic;
+}
+
+/* ═══════════════════════════════════════
+   MAIN
+═══════════════════════════════════════ */
+.contenu-principal {
+  flex: 1; overflow-y: auto;
+  padding: 36px 36px 64px;
+  display: flex; flex-direction: column;
+  min-width: 0;
+}
+
+/* ═══════════════════════════════════════
+   PANNEAUX
+═══════════════════════════════════════ */
+.panneau { display: none; }
+.panneau.actif { display: flex; flex-direction: column; gap: 26px; animation: surgir .32s ease; }
+@keyframes surgir { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:none} }
+
+/* ═══════════════════════════════════════
+   CARTES
+═══════════════════════════════════════ */
+.carte {
+  background: var(--blanc);
+  border: 1px solid var(--argent);
+  border-radius: var(--rayon-lg);
+  padding: 30px 36px;
+  box-shadow: var(--ombre-xs);
+  transition: box-shadow .22s;
+}
+.carte:hover { box-shadow: var(--ombre-sm); }
+
+.carte-entete {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 24px; padding-bottom: 18px;
+  border-bottom: 1px solid var(--argent);
+}
+.carte-entete h2 {
+  font-family: 'IM Fell English', serif;
+  font-size: 20px; font-weight: 400;
+  color: var(--profond); flex: 1;
+  letter-spacing: .3px;
+}
+.carte-icone {
+  width: 42px; height: 42px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--brume), #ddd6fe);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 19px; flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════
+   HÉROS — Page d'accueil
+═══════════════════════════════════════ */
+.heros {
+  background: linear-gradient(120deg,
+    var(--encre) 0%,
+    var(--abyssal) 40%,
+    var(--profond) 70%,
+    var(--indigo) 100%);
+  border-radius: var(--rayon-lg);
+  padding: 48px 52px;
+  color: white; position: relative; overflow: hidden;
+}
+.heros::before {
+  content: '';
+  position: absolute; right: -60px; top: -60px;
+  width: 320px; height: 320px;
+  background: radial-gradient(circle, rgba(139,92,246,.18) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.heros::after {
+  content: '';
+  position: absolute; left: 25%; bottom: -80px;
+  width: 260px; height: 260px;
+  background: radial-gradient(circle, rgba(76,29,149,.22) 0%, transparent 70%);
+  border-radius: 50%;
+}
+/* Ornement typographique */
+.heros-ornement {
+  position: absolute; top: 20px; right: 40px;
+  font-family: 'IM Fell English', serif;
+  font-size: 120px; line-height: 1;
+  color: rgba(201,168,76,.06);
+  letter-spacing: -4px;
+  pointer-events: none;
+}
+
+.heros-contenu { position: relative; z-index: 1; }
+.heros-surtitre {
+  font-family: 'Crimson Pro', serif;
+  font-size: 13px; font-style: italic;
+  color: rgba(201,168,76,.8);
+  letter-spacing: 2px; margin-bottom: 10px;
+  text-transform: lowercase;
+}
+.heros-titre {
+  font-family: 'IM Fell English', serif;
+  font-size: clamp(26px, 3.8vw, 46px);
+  font-weight: 400; line-height: 1.12;
+  margin-bottom: 12px; letter-spacing: .3px;
+}
+.heros-titre em { font-style: italic; color: var(--or-clair); }
+.heros-sous-titre {
+  font-family: 'Crimson Pro', serif;
+  font-size: 16px; font-style: italic;
+  color: rgba(196,181,253,.72);
+  margin-bottom: 36px; font-weight: 300;
+  letter-spacing: .4px;
+}
+.heros-stats { display: flex; gap: 40px; flex-wrap: wrap; }
+.stat .stat-val {
+  font-family: 'IM Fell English', serif;
+  font-size: 38px;
+  background: linear-gradient(135deg, #fff, var(--or-clair));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; line-height: 1;
+}
+.stat .stat-lbl {
+  font-family: 'Crimson Pro', serif;
+  font-size: 12px; font-style: italic;
+  color: rgba(196,181,253,.65);
+  letter-spacing: 1px; margin-top: 3px;
+}
+
+/* ═══════════════════════════════════════
+   GRILLE FONCTIONNALITÉS
+═══════════════════════════════════════ */
+.grille-fonctions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+.fonction-item {
+  background: var(--fumée);
+  border: 1px solid var(--argent);
+  border-radius: var(--rayon-md);
+  padding: 20px 22px;
+  cursor: pointer;
+  transition: all .2s;
+}
+.fonction-item:hover {
+  border-color: var(--parme);
+  background: var(--pâle);
+  transform: translateY(-2px);
+  box-shadow: var(--ombre-sm);
+}
+.fi-emoji { font-size: 22px; margin-bottom: 10px; }
+.fi-titre {
+  font-family: 'IM Fell English', serif;
+  font-size: 15px; font-weight: 400;
+  color: var(--profond); margin-bottom: 5px;
+  letter-spacing: .2px;
+}
+.fi-desc {
+  font-family: 'Crimson Pro', serif;
+  font-size: 13.5px; color: var(--acier);
+  line-height: 1.65; font-style: italic;
+}
+
+/* ═══════════════════════════════════════
+   ZONE DE SAISIE
+═══════════════════════════════════════ */
+.zone-saisie { display: flex; flex-direction: column; gap: 16px; }
+.rangee { display: flex; gap: 10px; }
+
+input[type="text"], textarea, select {
+  font-family: 'Jost', sans-serif;
+  font-size: 14.5px; font-weight: 400;
+  padding: 13px 18px;
+  border: 1.5px solid var(--argent);
+  border-radius: var(--rayon-sm);
+  background: var(--fumée);
+  color: var(--texte); outline: none;
+  transition: all .22s ease; width: 100%;
+  line-height: 1.5;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--parme);
+  background: var(--blanc);
+  box-shadow: 0 0 0 3px rgba(139,92,246,.13);
+}
+input::placeholder, textarea::placeholder {
+  color: var(--ardoise); font-weight: 300;
+  font-family: 'Crimson Pro', serif; font-style: italic; font-size: 14px;
+}
+textarea { resize: vertical; min-height: 94px; }
+select {
+  cursor: pointer; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%238898b3' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 38px;
+}
+
+/* Label de section */
+.micro-label {
+  font-family: 'Jost', sans-serif;
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 1.8px; text-transform: uppercase;
+  color: var(--ardoise); margin-bottom: 8px;
+}
+
+/* ═══════════════════════════════════════
+   BOUTONS
+═══════════════════════════════════════ */
+.btn {
+  font-family: 'Jost', sans-serif;
+  font-size: 13.5px; font-weight: 500;
+  padding: 12px 24px; border: none;
+  border-radius: var(--rayon-sm); cursor: pointer;
+  white-space: nowrap; transition: all .2s ease;
+  letter-spacing: .3px;
+  display: inline-flex; align-items: center; gap: 7px;
+}
+.btn:active { transform: scale(.97); }
+.btn:disabled { opacity: .4; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
+
+.btn-principal {
+  background: linear-gradient(135deg, var(--indigo), var(--améthyste));
+  color: white; box-shadow: 0 4px 16px rgba(76,29,149,.32);
+}
+.btn-principal:hover {
+  background: linear-gradient(135deg, var(--améthyste), var(--lilas));
+  box-shadow: 0 6px 24px rgba(109,40,217,.42);
+  transform: translateY(-1px);
+}
+.btn-or {
+  background: linear-gradient(135deg, var(--or), var(--or-clair));
+  color: var(--encre); box-shadow: 0 4px 14px rgba(201,168,76,.32);
+  font-weight: 600;
+}
+.btn-or:hover { box-shadow: 0 6px 22px rgba(201,168,76,.45); transform: translateY(-1px); }
+.btn-contour {
+  background: var(--blanc); color: var(--indigo);
+  border: 1.5px solid var(--parme);
+}
+.btn-contour:hover { background: var(--brume); border-color: var(--indigo); }
+.btn-discret {
+  background: var(--brouillard); color: var(--acier);
+  border: 1px solid var(--argent);
+}
+.btn-discret:hover { background: var(--argent); color: var(--texte); }
+.btn-imprimer {
+  background: var(--blanc); color: var(--acier);
+  border: 1.5px solid var(--argent);
+}
+.btn-imprimer:hover { background: var(--fumée); }
+.btn-pdf {
+  background: linear-gradient(135deg, #b91c1c, #991b1b);
+  color: white; box-shadow: 0 4px 14px rgba(185,28,28,.28);
+}
+.btn-pdf:hover { box-shadow: 0 6px 20px rgba(185,28,28,.38); transform: translateY(-1px); }
+.btn-petit { padding: 8px 16px; font-size: 12.5px; }
+.rangee-boutons { display: flex; gap: 9px; flex-wrap: wrap; }
+
+/* ═══════════════════════════════════════
+   DISCIPLINES (thèmes)
+═══════════════════════════════════════ */
+.grille-disciplines {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: 9px;
+}
+.discipline {
+  padding: 11px 13px;
+  border: 1.5px solid var(--argent);
+  border-radius: var(--rayon-md);
+  cursor: pointer;
+  font-family: 'Jost', sans-serif;
+  font-size: 13px; font-weight: 400;
+  background: var(--blanc);
+  transition: all .17s ease;
+  display: flex; align-items: center; gap: 9px;
+  color: var(--texte-doux); letter-spacing: .2px;
+}
+.discipline:hover {
+  border-color: var(--parme);
+  background: var(--pâle); color: var(--indigo);
+  transform: translateY(-1px); box-shadow: var(--ombre-xs);
+}
+.discipline.actif {
+  border-color: var(--améthyste);
+  background: linear-gradient(135deg, var(--indigo), var(--améthyste));
+  color: white; box-shadow: 0 4px 14px rgba(76,29,149,.3);
+}
+.disc-emoji { font-size: 16px; }
+
+/* ═══════════════════════════════════════
+   CHARGEMENT
+═══════════════════════════════════════ */
+.chargeur { display: none; align-items: center; gap: 12px; padding: 16px 0; }
+.chargeur.actif { display: flex; }
+.chargeur-msg {
+  font-family: 'Crimson Pro', serif;
+  font-size: 14px; font-style: italic; color: var(--ardoise);
+}
+.points { display: flex; gap: 5px; }
+.points span {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--parme), var(--améthyste));
+  animation: point 1.5s ease-in-out infinite;
+}
+.points span:nth-child(2) { animation-delay: .28s; }
+.points span:nth-child(3) { animation-delay: .56s; }
+@keyframes point { 0%,80%,100%{transform:scale(.45);opacity:.28} 40%{transform:scale(1);opacity:1} }
+
+/* ═══════════════════════════════════════
+   ZONE RÉPONSE
+═══════════════════════════════════════ */
+.enveloppe-reponse {
+  border: 1px solid var(--argent);
+  border-radius: var(--rayon-md);
+  overflow: hidden;
+}
+.corps-reponse {
+  padding: 30px 36px;
+  background: var(--parchemin);
+  min-height: 90px;
+  line-height: 1.9;
+  font-family: 'Crimson Pro', serif;
+  font-size: 16px; color: var(--texte);
+}
+.corps-reponse h3 {
+  font-family: 'IM Fell English', serif;
+  font-size: 20px; font-weight: 400;
+  color: var(--profond); margin: 26px 0 10px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--argent);
+  letter-spacing: .3px;
+}
+.corps-reponse h3:first-child { margin-top: 0; }
+.corps-reponse p { margin-bottom: 13px; color: var(--texte-doux); }
+.corps-reponse ul, .corps-reponse ol { padding-left: 24px; margin-bottom: 13px; }
+.corps-reponse li { margin-bottom: 7px; color: var(--texte-doux); }
+.corps-reponse strong { color: var(--texte); font-weight: 600; }
+.corps-reponse em { color: var(--améthyste); }
+.corps-reponse hr { border: none; border-top: 1px solid var(--argent); margin: 20px 0; }
+.corps-reponse a { color: var(--indigo); }
+
+.repos-message {
+  font-family: 'Crimson Pro', serif;
+  font-size: 15px; font-style: italic;
+  color: var(--ardoise); text-align: center; padding: 36px;
+}
+
+/* Bandeau sources */
+.bandeau-sources {
+  background: linear-gradient(90deg, var(--profond), var(--indigo));
+  padding: 11px 24px;
+  display: none; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.bandeau-sources.visible { display: flex; }
+.sources-titre {
+  font-family: 'Jost', sans-serif;
+  font-size: 10px; font-weight: 600;
+  color: rgba(196,181,253,.8);
+  letter-spacing: 1.5px; text-transform: uppercase; flex-shrink: 0;
+}
+.source-pastille {
+  font-family: 'Jost', sans-serif;
+  font-size: 11.5px; font-weight: 400;
+  background: rgba(255,255,255,.09);
+  color: var(--lavande);
+  border: 1px solid rgba(196,181,253,.18);
+  padding: 3px 11px; border-radius: 20px;
+  text-decoration: none; transition: all .15s; cursor: pointer;
+}
+.source-pastille:hover { background: rgba(255,255,255,.18); color: white; }
+
+/* Barre d'actions */
+.barre-actions {
+  background: var(--blanc);
+  border-top: 1px solid var(--argent);
+  padding: 12px 24px;
+  display: none; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.barre-actions.visible { display: flex; }
+.barre-actions-lbl {
+  font-family: 'Jost', sans-serif;
+  font-size: 10.5px; color: var(--ardoise);
+  font-weight: 500; margin-right: 4px;
+  letter-spacing: .5px; text-transform: uppercase;
+}
+
+/* ═══════════════════════════════════════
+   CONSEIL
+═══════════════════════════════════════ */
+.conseil {
+  background: linear-gradient(135deg, var(--brume), #e8e3ff);
+  border: 1px solid rgba(139,92,246,.22);
+  border-left: 4px solid var(--parme);
+  border-radius: var(--rayon-sm);
+  padding: 14px 18px;
+  font-family: 'Crimson Pro', serif;
+  font-size: 14.5px; color: var(--indigo);
+  line-height: 1.7; font-style: italic;
+}
+.conseil strong {
+  display: block; margin-bottom: 3px;
+  font-family: 'Jost', sans-serif;
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 1.2px; text-transform: uppercase;
+  font-style: normal;
+}
+
+/* ═══════════════════════════════════════
+   FORMULAIRE SÉQUENCE
+═══════════════════════════════════════ */
+.grille-form { display: grid; gap: 18px; }
+.col-2 { grid-template-columns: 1fr 1fr; }
+.col-3 { grid-template-columns: 1fr 1fr 1fr; }
+.champ { display: flex; flex-direction: column; gap: 7px; }
+.champ-label {
+  font-family: 'Jost', sans-serif;
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 1.2px; text-transform: uppercase;
+  color: var(--ardoise);
+}
+
+/* ═══════════════════════════════════════
+   BIBLIOTHÈQUE
+═══════════════════════════════════════ */
+/* ═══════════════════════════════════════
+   BIBLIOTHÈQUE ENRICHIE
+═══════════════════════════════════════ */
+/* En-tête bibliothèque */
+.biblio-header {
+  display:flex; align-items:flex-end; justify-content:space-between;
+  flex-wrap:wrap; gap:16px; margin-bottom:4px;
+}
+.biblio-header-titre {
+  font-family:'IM Fell English',serif; font-size:26px; color:var(--profond);
+  letter-spacing:.3px;
+}
+.biblio-header-sub {
+  font-family:'Crimson Pro',serif; font-size:13px; font-style:italic;
+  color:var(--ardoise); margin-top:3px;
+}
+.biblio-header-stats { display:flex; gap:20px; }
+.bh-stat {
+  text-align:center; background:var(--blanc);
+  border:1px solid var(--argent); border-radius:var(--rayon-md);
+  padding:10px 18px;
+}
+.bh-stat span {
+  display:block; font-family:'IM Fell English',serif; font-size:28px;
+  background:linear-gradient(135deg,var(--indigo),var(--améthyste));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text; line-height:1;
+}
+.bh-stat small {
+  font-family:'Jost',sans-serif; font-size:10px; color:var(--ardoise);
+  text-transform:uppercase; letter-spacing:1px;
+}
+
+/* Barre d'outils */
+.biblio-toolbar {
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.biblio-vue-toggle {
+  display:flex; border:1.5px solid var(--argent); border-radius:var(--rayon-sm); overflow:hidden;
+}
+.vue-btn {
+  padding:8px 12px; background:none; border:none; cursor:pointer;
+  font-size:16px; color:var(--ardoise); transition:all .15s; line-height:1;
+}
+.vue-btn.actif { background:var(--indigo); color:white; }
+
+/* Export global bar */
+.biblio-export-bar {
+  display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+  padding-top:14px; border-top:1px solid var(--argent);
+}
+.btn-word { background:linear-gradient(135deg,#1e40af,#2563eb); color:white; box-shadow:0 3px 10px rgba(37,99,235,.28); }
+.btn-word:hover { box-shadow:0 5px 16px rgba(37,99,235,.38); transform:translateY(-1px); }
+.btn-txt  { background:linear-gradient(135deg,#374151,#6b7280); color:white; }
+.btn-txt:hover { transform:translateY(-1px); }
+.btn-json { background:linear-gradient(135deg,#065f46,#059669); color:white; box-shadow:0 3px 10px rgba(5,150,105,.28); }
+.btn-json:hover { box-shadow:0 5px 16px rgba(5,150,105,.38); transform:translateY(-1px); }
+
+/* Pills catégories */
+.biblio-cats-row {
+  display:flex; gap:8px; flex-wrap:wrap; padding:4px 0;
+}
+.cat-pill {
+  padding:6px 16px; border-radius:20px;
+  font-family:'Jost',sans-serif; font-size:12px; font-weight:500;
+  border:1.5px solid var(--argent); background:var(--blanc);
+  color:var(--acier); cursor:pointer; transition:all .15s;
+  display:flex; align-items:center; gap:6px;
+}
+.cat-pill:hover { border-color:var(--parme); color:var(--indigo); background:var(--pâle); }
+.cat-pill.actif { background:var(--indigo); color:white; border-color:var(--indigo); }
+.cat-pill-count {
+  background:rgba(255,255,255,.25); color:inherit;
+  padding:1px 6px; border-radius:10px; font-size:10px;
+}
+
+/* Grille / Liste modes */
+.grille-biblio { display:grid; grid-template-columns:repeat(auto-fill,minmax(264px,1fr)); gap:15px; }
+.grille-biblio.vue-liste { grid-template-columns:1fr; }
+
+.biblio-carte {
+  background:var(--blanc); border:1px solid var(--argent);
+  border-radius:var(--rayon-md); padding:20px 22px;
+  cursor:pointer; transition:all .18s;
+  display:flex; flex-direction:column; gap:9px;
+  position:relative;
+}
+.biblio-carte:hover { border-color:var(--parme); box-shadow:var(--ombre-sm); transform:translateY(-2px); }
+.biblio-carte.vue-liste {
+  flex-direction:row; align-items:center; gap:16px;
+  padding:14px 20px; transform:none !important;
+}
+.biblio-carte.vue-liste:hover { transform:none !important; }
+.biblio-carte.vue-liste .bc-apercu { display:none; }
+.biblio-carte.vue-liste .bc-date { margin-top:0; white-space:nowrap; }
+.biblio-carte.vue-liste .bc-titre { font-size:14px; }
+
+.bc-cat {
+  font-family:'Jost',sans-serif;
+  font-size:9.5px; font-weight:600; letter-spacing:.5px;
+  background:linear-gradient(135deg,var(--indigo),var(--améthyste));
+  color:white; padding:3px 9px; border-radius:10px;
+  display:inline-block; align-self:flex-start;
+  text-transform:uppercase;
+}
+.bc-titre {
+  font-family:'IM Fell English',serif; font-size:15.5px;
+  color:var(--profond); line-height:1.35; flex:1;
+}
+.bc-apercu {
+  font-family:'Crimson Pro',serif; font-size:13px; font-style:italic;
+  color:var(--acier); line-height:1.65;
+}
+.bc-date {
+  font-family:'Jost',sans-serif; font-size:10.5px;
+  color:var(--ardoise); margin-top:auto;
+}
+
+/* Actions sur carte */
+.bc-actions {
+  display:flex; gap:6px; opacity:0;
+  transition:opacity .15s; align-items:center;
+}
+.biblio-carte:hover .bc-actions { opacity:1; }
+.bc-action-btn {
+  padding:4px 10px; font-size:11px; font-weight:500;
+  border-radius:6px; cursor:pointer; border:none;
+  font-family:'Jost',sans-serif; transition:all .15s;
+  white-space:nowrap;
+}
+.bc-action-btn.exporter { background:var(--brume); color:var(--indigo); }
+.bc-action-btn.exporter:hover { background:var(--indigo); color:white; }
+.bc-action-btn.suppr { background:#fee2e2; color:#b91c1c; }
+.bc-action-btn.suppr:hover { background:#b91c1c; color:white; }
+
+.biblio-vide {
+  font-family:'Crimson Pro',serif; font-size:15px; font-style:italic;
+  color:var(--ardoise); text-align:center; padding:56px;
+  grid-column:1/-1;
+}
+
+/* ── MODAL EXPORT ── */
+.modal-overlay {
+  position:fixed; inset:0; background:rgba(13,17,32,.55);
+  z-index:5000; display:flex; align-items:center; justify-content:center;
+  backdrop-filter:blur(3px);
+  animation:fadeIn .2s ease;
+}
+.modal-boite {
+  background:var(--blanc); border-radius:var(--rayon-lg);
+  padding:32px 36px; max-width:540px; width:calc(100% - 32px);
+  box-shadow:var(--ombre-lg);
+  animation:surgir .25s cubic-bezier(.34,1.56,.64,1);
+}
+.modal-titre {
+  font-family:'IM Fell English',serif; font-size:22px;
+  color:var(--profond); margin-bottom:4px;
+}
+.modal-sous-titre {
+  font-family:'Crimson Pro',serif; font-size:14px; font-style:italic;
+  color:var(--ardoise); margin-bottom:24px;
+}
+.modal-formats {
+  display:grid; grid-template-columns:1fr 1fr; gap:12px;
+}
+.format-choix {
+  border:1.5px solid var(--argent); border-radius:var(--rayon-md);
+  padding:18px 16px; cursor:pointer; text-align:center;
+  transition:all .18s; background:var(--fumée);
+}
+.format-choix:hover {
+  border-color:var(--améthyste); background:var(--brume);
+  transform:translateY(-2px); box-shadow:var(--ombre-sm);
+}
+.format-icon { font-size:28px; margin-bottom:8px; }
+.format-nom {
+  font-family:'IM Fell English',serif; font-size:15px;
+  color:var(--profond); margin-bottom:4px;
+}
+.format-desc {
+  font-family:'Crimson Pro',serif; font-size:12px; font-style:italic;
+  color:var(--ardoise); line-height:1.5;
+}
+
+/* ═══════════════════════════════════════
+   BIBLIOTHÈQUE ENRICHIE — Responsive
+═══════════════════════════════════════ */
+
+/* ═══════════════════════════════════════
+   IMPRESSION / EXPORT
+═══════════════════════════════════════ */
+#impression-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: white; z-index: 9999;
+  overflow: auto; padding: 52px 72px;
+  font-family: 'Crimson Pro', Georgia, serif;
+  color: #141c2e; line-height: 1.9; font-size: 16px;
+}
+.imp-entete {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  border-bottom: 2px solid #312e81; padding-bottom: 20px; margin-bottom: 40px;
+}
+.imp-marque {
+  font-family: 'IM Fell English', Georgia, serif;
+  font-size: 28px; color: #1e1b4b; letter-spacing: .3px;
+}
+.imp-marque em { font-style: italic; color: #6d28d9; }
+.imp-devise {
+  font-family: 'Crimson Pro', serif;
+  font-size: 12px; font-style: italic; color: #8898b3;
+  letter-spacing: 1px; margin-top: 3px;
+}
+.imp-date-hdr { font-size: 12px; color: #8898b3; text-align: right; }
+.imp-corps h3 {
+  font-family: 'IM Fell English', Georgia, serif;
+  font-size: 21px; font-weight: 400;
+  color: #1e1b4b; margin: 28px 0 11px;
+  padding-bottom: 7px; border-bottom: 1px solid #dce1ee;
+}
+.imp-corps h3:first-child { margin-top: 0; }
+.imp-corps p { margin-bottom: 12px; color: #3d4f6b; }
+.imp-corps ul, .imp-corps ol { padding-left: 24px; margin-bottom: 12px; }
+.imp-corps li { margin-bottom: 7px; color: #3d4f6b; }
+.imp-corps strong { color: #141c2e; font-weight: 700; }
+.imp-corps em { color: #4c1d95; }
+.imp-corps hr { border: none; border-top: 1px solid #dce1ee; margin: 20px 0; }
+.imp-sources {
+  margin-top: 32px; padding: 16px 20px;
+  background: #f5f3ff; border-radius: 8px;
+  border-left: 4px solid #8b5cf6;
+}
+.imp-sources h4 {
+  font-family: 'Jost', sans-serif;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 1.2px; text-transform: uppercase;
+  color: #312e81; margin-bottom: 9px;
+}
+.imp-sources a {
+  display: block; font-size: 12px;
+  color: #312e81; text-decoration: none; margin-bottom: 4px;
+  font-family: 'Jost', sans-serif;
+}
+.imp-pied {
+  margin-top: 52px; padding-top: 15px;
+  border-top: 1px solid #dce1ee; font-size: 11px;
+  color: #8898b3; font-family: 'Jost', sans-serif;
+  display: flex; justify-content: space-between;
+}
+.imp-actions {
+  position: fixed; bottom: 28px; right: 28px;
+  display: flex; gap: 10px;
+}
+.imp-actions button {
+  font-family: 'Jost', sans-serif;
+  font-size: 13.5px; font-weight: 500;
+  padding: 13px 24px; border-radius: 8px;
+  cursor: pointer; border: none; transition: all .2s;
+}
+.imp-btn-impr {
+  background: linear-gradient(135deg, #312e81, #4c1d95);
+  color: white; box-shadow: 0 4px 16px rgba(76,29,149,.35);
+}
+.imp-btn-impr:hover { box-shadow: 0 6px 22px rgba(76,29,149,.48); transform: translateY(-1px); }
+.imp-btn-fermer { background: #f0f2f8; color: #566680; border: 1px solid #dce1ee !important; }
+
+/* ═══════════════════════════════════════
+   NOTIFICATIONS TOAST
+═══════════════════════════════════════ */
+.toasts {
+  position: fixed; bottom: 28px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; gap: 8px;
+  z-index: 10000; pointer-events: none;
+}
+.toast {
+  background: var(--profond); color: white;
+  padding: 12px 22px; border-radius: 30px;
+  font-family: 'Jost', sans-serif;
+  font-size: 13.5px; font-weight: 400;
+  box-shadow: var(--ombre-md);
+  animation: surgir-toast .3s ease;
+  display: flex; align-items: center; gap: 8px;
+  border: 1px solid rgba(139,92,246,.2);
+}
+.toast.succes { background: #064e3b; }
+.toast.erreur { background: #7f1d1d; }
+@keyframes surgir-toast { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:none} }
+
+/* ═══════════════════════════════════════
+   QUIZ INTERACTIF
+═══════════════════════════════════════ */
+.quiz-config-grille { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.quiz-option-source {
+  display:flex; align-items:center; gap:10px;
+  padding:14px 16px;
+  border:1.5px solid var(--argent); border-radius:var(--rayon-md);
+  cursor:pointer; font-family:'Jost',sans-serif; font-size:13.5px;
+  background:var(--blanc); transition:all .18s; color:var(--texte-doux);
+}
+.quiz-option-source:hover { border-color:var(--parme); background:var(--pâle); }
+.quiz-option-source.actif { border-color:var(--améthyste); background:var(--brume); color:var(--indigo); font-weight:500; }
+.quiz-option-source .qos-icon { font-size:22px; flex-shrink:0; }
+
+/* Zone quiz en cours */
+.quiz-scene {
+  background: linear-gradient(135deg, var(--abyssal) 0%, var(--profond) 60%, var(--indigo) 100%);
+  border-radius: var(--rayon-lg);
+  padding: 40px 44px;
+  color: white; position: relative; overflow: hidden;
+  min-height: 360px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+}
+.quiz-scene::before {
+  content:''; position:absolute; inset:0;
+  background: radial-gradient(ellipse 60% 60% at 80% 20%, rgba(139,92,246,.18), transparent);
+}
+.quiz-progression {
+  position:absolute; top:0; left:0; height:4px;
+  background: linear-gradient(90deg, var(--or), var(--or-clair));
+  transition: width .6s cubic-bezier(.4,0,.2,1);
+  border-radius:0 4px 4px 0;
+}
+.quiz-numero {
+  font-family:'Jost',sans-serif; font-size:11px; font-weight:600;
+  letter-spacing:2px; text-transform:uppercase;
+  color:rgba(196,181,253,.65); margin-bottom:18px; position:relative;
+}
+.quiz-question {
+  font-family:'IM Fell English',serif; font-size:clamp(18px,3vw,26px);
+  font-weight:400; line-height:1.35;
+  color:white; margin-bottom:36px; position:relative;
+  max-width:720px;
+}
+.quiz-choix {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:12px; width:100%; max-width:720px; position:relative;
+}
+.quiz-btn-choix {
+  padding:14px 18px;
+  background:rgba(255,255,255,.08);
+  border:1.5px solid rgba(196,181,253,.2);
+  border-radius:var(--rayon-md);
+  color:white; font-family:'Jost',sans-serif; font-size:14px; font-weight:400;
+  cursor:pointer; transition:all .2s ease; text-align:left; line-height:1.45;
+  letter-spacing:.2px;
+}
+.quiz-btn-choix:hover { background:rgba(255,255,255,.16); border-color:rgba(196,181,253,.5); transform:translateY(-1px); }
+.quiz-btn-choix.correct { background:rgba(16,185,129,.25); border-color:#34d399; }
+.quiz-btn-choix.faux    { background:rgba(239,68,68,.22);  border-color:#f87171; }
+.quiz-btn-choix.revele  { background:rgba(255,255,255,.04); opacity:.55; cursor:default; }
+.quiz-btn-choix:disabled { cursor:default; }
+
+.quiz-feedback {
+  margin-top:24px; padding:14px 22px;
+  border-radius:var(--rayon-md); font-family:'Crimson Pro',serif;
+  font-size:15px; font-style:italic; line-height:1.65;
+  position:relative; width:100%; max-width:720px;
+  display:none;
+}
+.quiz-feedback.correct { background:rgba(16,185,129,.18); border:1px solid rgba(52,211,153,.3); color:#6ee7b7; }
+.quiz-feedback.faux    { background:rgba(239,68,68,.15);  border:1px solid rgba(248,113,113,.3); color:#fca5a5; }
+.quiz-feedback.visible { display:block; }
+
+.quiz-nav { display:flex; gap:12px; margin-top:20px; position:relative; }
+
+/* Score final */
+.quiz-score {
+  text-align:center; padding:48px 32px;
+  background: linear-gradient(135deg, var(--abyssal), var(--profond));
+  border-radius:var(--rayon-lg); color:white; display:none;
+}
+.quiz-score.visible { display:block; }
+.score-couronne { font-size:60px; margin-bottom:12px; }
+.score-note {
+  font-family:'IM Fell English',serif; font-size:56px;
+  background:linear-gradient(135deg, #fff, var(--or-clair));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text; line-height:1;
+}
+.score-mention {
+  font-family:'Crimson Pro',serif; font-size:20px; font-style:italic;
+  color:var(--lavande); margin-top:8px; margin-bottom:28px;
+}
+.score-detail {
+  display:flex; gap:24px; justify-content:center; flex-wrap:wrap;
+  margin-bottom:28px;
+}
+.score-detail-item { font-family:'Jost',sans-serif; font-size:13px; color:rgba(196,181,253,.75); }
+.score-detail-item strong { display:block; font-size:24px; font-weight:600; color:white; }
+
+/* Minuteur quiz */
+.quiz-timer {
+  position:absolute; top:16px; right:20px;
+  font-family:'IM Fell English',serif; font-size:22px;
+  color:var(--or-clair);
+}
+.quiz-timer.urgent { color:#f87171; animation:urg .5s infinite alternate; }
+@keyframes urg { from{opacity:1} to{opacity:.4} }
+
+/* Animation entrée question */
+@keyframes question-in { from{opacity:0;transform:scale(.96) translateY(12px)} to{opacity:1;transform:none} }
+.quiz-question-anim { animation: question-in .35s cubic-bezier(.34,1.56,.64,1); }
+
+/* ═══════════════════════════════════════
+   ITEP / IME / ULIS
+═══════════════════════════════════════ */
+.itep-tabs {
+  display:flex; gap:8px; flex-wrap:wrap; margin-bottom:24px;
+}
+.itep-tab {
+  padding:10px 20px;
+  border:1.5px solid var(--argent); border-radius:30px;
+  font-family:'Jost',sans-serif; font-size:13px; font-weight:500;
+  background:var(--blanc); color:var(--acier);
+  cursor:pointer; transition:all .18s;
+  display:flex; align-items:center; gap:8px;
+}
+.itep-tab:hover { border-color:var(--parme); color:var(--indigo); background:var(--pâle); }
+.itep-tab.actif {
+  border-color:transparent;
+  color:white; font-weight:600;
+}
+.itep-tab[data-type="ITEP"].actif  { background:linear-gradient(135deg,#065f46,#059669); }
+.itep-tab[data-type="IME"].actif   { background:linear-gradient(135deg,#1e40af,#3b82f6); }
+.itep-tab[data-type="ULIS"].actif  { background:linear-gradient(135deg,#7c2d12,#ea580c); }
+
+.itep-contexte {
+  background:var(--fumée); border:1px solid var(--argent);
+  border-radius:var(--rayon-md); padding:18px 22px;
+  margin-bottom:20px; display:none;
+}
+.itep-contexte.visible { display:block; }
+.itep-contexte-titre {
+  font-family:'IM Fell English',serif; font-size:16px;
+  color:var(--profond); margin-bottom:6px;
+}
+.itep-contexte-desc {
+  font-family:'Crimson Pro',serif; font-size:14px; font-style:italic;
+  color:var(--acier); line-height:1.7;
+}
+
+.itep-modules {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:11px; margin-bottom:20px;
+}
+.itep-module {
+  padding:14px 16px;
+  border:1.5px solid var(--argent); border-radius:var(--rayon-md);
+  cursor:pointer; font-family:'Jost',sans-serif; font-size:13px;
+  background:var(--blanc); transition:all .17s;
+  display:flex; align-items:center; gap:10px; color:var(--texte-doux);
+}
+.itep-module:hover { border-color:var(--parme); background:var(--pâle); color:var(--indigo); }
+.itep-module.actif { border-color:var(--améthyste); background:var(--brume); color:var(--indigo); font-weight:500; }
+.itep-module-icon { font-size:18px; flex-shrink:0; }
+
+.itep-profil-tags {
+  display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;
+}
+.profil-tag {
+  padding:6px 14px;
+  border:1px solid var(--argent); border-radius:20px;
+  font-family:'Jost',sans-serif; font-size:12px; font-weight:500;
+  background:var(--blanc); color:var(--acier);
+  cursor:pointer; transition:all .15s;
+}
+.profil-tag:hover { border-color:var(--parme); color:var(--indigo); }
+.profil-tag.actif { background:var(--indigo); color:white; border-color:var(--indigo); }
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+@media (max-width: 780px) {
+  .sidebar {
+    position: fixed; left: 0; top: var(--hauteur-header);
+    height: calc(100vh - var(--hauteur-header));
+    transform: translateX(-100%); z-index: 150;
+    box-shadow: var(--ombre-lg);
+  }
+  .sidebar.ouvert { transform: translateX(0); }
+  .menu-burger { display: block; }
+  .badge-live { display: none; }
+  .contenu-principal { padding: 22px 18px 52px; }
+  .carte { padding: 22px 20px; }
+  .corps-reponse { padding: 22px 20px; }
+  .heros { padding: 32px 28px; }
+  .grille-form.col-2, .grille-form.col-3 { grid-template-columns: 1fr; }
+  .rangee-boutons { flex-direction: column; }
+  .grille-disciplines { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
+  #impression-overlay { padding: 28px 24px; }
+}
+
+@media print {
+  body * { visibility: hidden !important; }
+  #impression-overlay, #impression-overlay * { visibility: visible !important; }
+  #impression-overlay { position: fixed !important; top: 0 !important; left: 0 !important; width: 100% !important; background: white !important; }
+  .imp-actions { display: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════ ÉCRAN DE CONNEXION ════════════════ -->
+<div id="login-overlay" style="
+  position:fixed;inset:0;z-index:99999;
+  background:linear-gradient(135deg,#0d1120 0%,#1a1035 40%,#1e1b4b 70%,#312e81 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Jost',sans-serif;
+">
+  <!-- Halos décoratifs -->
+  <div style="position:absolute;right:-80px;top:-80px;width:400px;height:400px;background:radial-gradient(circle,rgba(139,92,246,.15) 0%,transparent 70%);border-radius:50%;pointer-events:none"></div>
+  <div style="position:absolute;left:-60px;bottom:-60px;width:300px;height:300px;background:radial-gradient(circle,rgba(76,29,149,.18) 0%,transparent 70%);border-radius:50%;pointer-events:none"></div>
+
+  <div style="
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(196,181,253,.15);
+    border-radius:20px;
+    padding:48px 52px;
+    width:100%;max-width:420px;
+    backdrop-filter:blur(12px);
+    box-shadow:0 32px 80px rgba(0,0,0,.5);
+    position:relative;
+    text-align:center;
+  ">
+    <!-- Ligne dorée en haut -->
+    <div style="position:absolute;top:0;left:32px;right:32px;height:2px;background:linear-gradient(90deg,transparent,#c9a84c,transparent);border-radius:2px"></div>
+
+    <!-- Emblème -->
+    <div style="
+      width:72px;height:72px;
+      background:linear-gradient(135deg,#c9a84c,#e8c96a);
+      border-radius:18px;
+      display:flex;align-items:center;justify-content:center;
+      font-family:'IM Fell English',serif;font-size:38px;color:#0d1120;
+      margin:0 auto 20px;
+      box-shadow:0 0 0 1px rgba(255,255,255,.1),0 8px 32px rgba(201,168,76,.5);
+    ">Π</div>
+
+    <!-- Titre -->
+    <div style="font-family:'IM Fell English',serif;font-size:28px;color:white;letter-spacing:.5px;line-height:1;margin-bottom:6px">
+      Prof<em style="font-style:italic;color:#e8c96a">éthos</em>
+    </div>
+    <div style="font-family:'Crimson Pro',serif;font-size:13px;font-style:italic;color:rgba(196,181,253,.6);letter-spacing:1.5px;margin-bottom:36px">
+      scientia · magistra vitae
+    </div>
+
+    <!-- Formulaire -->
+    <div style="text-align:left;margin-bottom:16px">
+      <div style="font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(196,181,253,.6);margin-bottom:7px">Identifiant</div>
+      <input id="login-user" type="text" placeholder="Votre identifiant…" autocomplete="username"
+        style="
+          width:100%;padding:13px 16px;
+          background:rgba(255,255,255,.07);
+          border:1.5px solid rgba(196,181,253,.2);
+          border-radius:8px;color:white;
+          font-family:'Jost',sans-serif;font-size:14.5px;
+          outline:none;transition:border-color .2s;
+        "
+        onfocus="this.style.borderColor='rgba(196,181,253,.6)'"
+        onblur="this.style.borderColor='rgba(196,181,253,.2)'"
+        onkeydown="if(event.key==='Enter')document.getElementById('login-pass').focus()"
+      >
+    </div>
+
+    <div style="text-align:left;margin-bottom:28px">
+      <div style="font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(196,181,253,.6);margin-bottom:7px">Mot de passe</div>
+      <input id="login-pass" type="password" placeholder="Votre mot de passe…" autocomplete="current-password"
+        style="
+          width:100%;padding:13px 16px;
+          background:rgba(255,255,255,.07);
+          border:1.5px solid rgba(196,181,253,.2);
+          border-radius:8px;color:white;
+          font-family:'Jost',sans-serif;font-size:14.5px;
+          outline:none;transition:border-color .2s;
+        "
+        onfocus="this.style.borderColor='rgba(196,181,253,.6)'"
+        onblur="this.style.borderColor='rgba(196,181,253,.2)'"
+        onkeydown="if(event.key==='Enter')tenterConnexion()"
+      >
+    </div>
+
+    <!-- Message d'erreur -->
+    <div id="login-erreur" style="
+      display:none;
+      background:rgba(239,68,68,.15);
+      border:1px solid rgba(239,68,68,.3);
+      border-radius:8px;padding:10px 14px;
+      color:#fca5a5;font-size:13px;
+      font-family:'Crimson Pro',serif;font-style:italic;
+      margin-bottom:18px;
+    ">Identifiant ou mot de passe incorrect.</div>
+
+    <!-- Bouton connexion -->
+    <button onclick="tenterConnexion()" style="
+      width:100%;padding:14px;
+      background:linear-gradient(135deg,#312e81,#4c1d95);
+      border:none;border-radius:10px;
+      color:white;font-family:'Jost',sans-serif;
+      font-size:15px;font-weight:600;
+      cursor:pointer;transition:all .2s;
+      box-shadow:0 4px 20px rgba(76,29,149,.4);
+      letter-spacing:.3px;
+    "
+    onmouseover="this.style.background='linear-gradient(135deg,#4c1d95,#6d28d9)'"
+    onmouseout="this.style.background='linear-gradient(135deg,#312e81,#4c1d95)'"
+    >Se connecter</button>
+
+    <!-- Pied -->
+    <div style="margin-top:24px;font-size:11px;color:rgba(196,181,253,.35);font-family:'Crimson Pro',serif;font-style:italic">
+      Accès réservé aux enseignants autorisés
+    </div>
+  </div>
+</div>
+
+<script>
+// ── AUTHENTIFICATION ────────────────────────────────────
+const UTILISATEURS = {
+  'prof':        '4554M',
+  'Enseignant':  '2026Ens',
+  'Maitre':      '2026Tr'
+};
+
+function tenterConnexion() {
+  const user = document.getElementById('login-user').value.trim();
+  const pass = document.getElementById('login-pass').value;
+  const errEl = document.getElementById('login-erreur');
+
+  if (UTILISATEURS[user] && UTILISATEURS[user] === pass) {
+    // Connexion réussie
+    const overlay = document.getElementById('login-overlay');
+    overlay.style.transition = 'opacity .4s ease';
+    overlay.style.opacity = '0';
+    setTimeout(() => {
+      overlay.style.display = 'none';
+      // Sauvegarder la session (expire à la fermeture du navigateur)
+      sessionStorage.setItem('profethos_auth', user);
+    }, 400);
+  } else {
+    // Erreur
+    errEl.style.display = 'block';
+    document.getElementById('login-pass').value = '';
+    document.getElementById('login-pass').focus();
+    // Secouer le formulaire
+    errEl.animate([
+      {transform:'translateX(-6px)'},{transform:'translateX(6px)'},
+      {transform:'translateX(-4px)'},{transform:'translateX(4px)'},
+      {transform:'translateX(0)'}
+    ], {duration:300});
+  }
+}
+
+// Vérifier si déjà connecté dans cette session
+(function() {
+  const auth = sessionStorage.getItem('profethos_auth');
+  if (auth && UTILISATEURS[auth] !== undefined) {
+    document.getElementById('login-overlay').style.display = 'none';
+  }
+})();
+</script>
+
+
+<!-- ════════════════ TOPBAR ════════════════ -->
+<header class="topbar">
+  <button class="menu-burger" onclick="basculerSidebar()" aria-label="Menu">☰</button>
+  <a href="#" class="logo">
+    <div class="logo-embleme">Π</div>
+    <div class="logo-texte">
+      <div class="logo-nom">Prof<em>éthos</em></div>
+      <div class="logo-devise">scientia · magistra vitae</div>
+    </div>
+  </a>
+  <div class="topbar-espace"></div>
+  <div class="badge-live"><span class="pulse"></span>Sources web actives</div>
+  <button class="btn-installer" id="btn-installer" onclick="installerPWA()">⬇ Installer</button>
+</header>
+
+<!-- ════════════════ COQUILLE ════════════════ -->
+<div class="coquille">
+
+  <!-- ─── SIDEBAR ─── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-rubrique">Navigation</div>
+      <button class="nav-entree active" onclick="afficherPanneau('accueil',this)">
+        <span class="nav-icone">🏛️</span> Atrium
+      </button>
+      <button class="nav-entree" onclick="afficherPanneau('recherche',this)">
+        <span class="nav-icone">🔍</span> Recherche savante
+      </button>
+      <button class="nav-entree" onclick="afficherPanneau('disciplines',this)">
+        <span class="nav-icone">🗂️</span> Par discipline
+      </button>
+      <button class="nav-entree" onclick="afficherPanneau('question',this)">
+        <span class="nav-icone">💬</span> Question libre
+      </button>
+      <button class="nav-entree" onclick="afficherPanneau('sequence',this)">
+        <span class="nav-icone">📚</span> Séquence pédagogique
+      </button>
+      <button class="nav-entree" onclick="afficherPanneau('bibliotheque',this)">
+        <span class="nav-icone">💾</span> Ma bibliothèque
+        <span class="nav-compteur" id="compteur-biblio">0</span>
+      </button>
+    </div>
+    <div class="sidebar-separateur"></div>
+    <div class="sidebar-section" style="padding-bottom:4px">
+      <div class="sidebar-rubrique">Modules spécialisés</div>
+    </div>
+    <div class="sidebar-section" style="padding-top:0">
+      <button class="nav-entree" onclick="afficherPanneau('quiz',this)">
+        <span class="nav-icone">🎯</span> Quiz interactif
+      </button>
+      <button class="nav-entree" onclick="afficherPanneau('itep',this)">
+        <span class="nav-icone">🌿</span> ITEP · IME · ULIS
+      </button>
+    </div>
+
+    <div class="sidebar-separateur"></div>
+
+    <div class="sidebar-section" style="padding-bottom:4px">
+      <div class="sidebar-rubrique">Consultations récentes</div>
+    </div>
+    <div class="sidebar-recents" id="sidebar-recents">
+      <div class="recents-vide">Nulle consultation pour l'heure.</div>
+    </div>
+  </aside>
+
+  <!-- ─── CONTENU ─── -->
+  <main class="contenu-principal" id="main">
+
+    <!-- ▌ ATRIUM ▌ -->
+    <div class="panneau actif" id="panneau-accueil">
+
+      <div class="heros">
+        <div class="heros-ornement">Σ</div>
+        <div class="heros-contenu">
+          <div class="heros-surtitre">assistant pédagogique savant</div>
+          <div class="heros-titre">Proféthos —<br>la connaissance <em>au service</em><br>de l'enseignement</div>
+          <div class="heros-sous-titre">Recherche web en temps réel · Séquences pédagogiques · Savoir universel · Export PDF</div>
+          <div class="heros-stats">
+            <div class="stat"><div class="stat-val">∞</div><div class="stat-lbl">disciplines</div></div>
+            <div class="stat"><div class="stat-val">🌐</div><div class="stat-lbl">web en direct</div></div>
+            <div class="stat"><div class="stat-val">PDF</div><div class="stat-lbl">exportable</div></div>
+            <div class="stat"><div class="stat-val" id="stat-sauv">0</div><div class="stat-lbl">sauvegardés</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="carte">
+        <div class="carte-entete">
+          <div class="carte-icone">✨</div>
+          <h2>Capacités de Proféthos</h2>
+        </div>
+        <div class="grille-fonctions">
+          <div class="fonction-item" onclick="afficherPanneau('recherche', document.querySelectorAll('.nav-entree')[1])">
+            <div class="fi-emoji">🌐</div>
+            <div class="fi-titre">Recherche web savante</div>
+            <div class="fi-desc">L'IA consulte en temps réel les sources les plus fiables et cite ses références avec rigueur.</div>
+          </div>
+          <div class="fonction-item" onclick="afficherPanneau('disciplines', document.querySelectorAll('.nav-entree')[2])">
+            <div class="fi-emoji">🗂️</div>
+            <div class="fi-titre">Par discipline</div>
+            <div class="fi-desc">Vingt champs du savoir académique, du droit à l'astronomie, de la philosophie aux sciences.</div>
+          </div>
+          <div class="fonction-item" onclick="afficherPanneau('question', document.querySelectorAll('.nav-entree')[3])">
+            <div class="fi-emoji">💬</div>
+            <div class="fi-titre">Question libre</div>
+            <div class="fi-desc">Interrogez Proféthos librement. Réponse encyclopédique, résumée, approfondie ou vulgarisée.</div>
+          </div>
+          <div class="fonction-item" onclick="afficherPanneau('sequence', document.querySelectorAll('.nav-entree')[4])">
+            <div class="fi-emoji">📚</div>
+            <div class="fi-titre">Séquences pédagogiques</div>
+            <div class="fi-desc">Du CP au Doctorat, pour toutes les matières et approches. Prêtes à l'emploi.</div>
+          </div>
+          <div class="fonction-item" onclick="afficherPanneau('bibliotheque', document.querySelectorAll('.nav-entree')[5])">
+            <div class="fi-emoji">💾</div>
+            <div class="fi-titre">Bibliothèque personnelle</div>
+            <div class="fi-desc">Constituez votre fonds documentaire. Chaque recherche sauvegardée demeure sur votre appareil.</div>
+          </div>
+          <div class="fonction-item">
+            <div class="fi-emoji">🖨️</div>
+            <div class="fi-titre">Impression & export PDF</div>
+            <div class="fi-desc">Chaque réponse et séquence s'exporte en document imprimable de qualité professionnelle.</div>
+          </div>
+          <div class="fonction-item" onclick="afficherPanneau('quiz', document.querySelectorAll('.nav-entree')[6])">
+            <div class="fi-emoji">🎯</div>
+            <div class="fi-titre">Quiz interactif & animé</div>
+            <div class="fi-desc">Générez des quiz liés à vos séquences ou sur n'importe quel sujet. Minuteur, score, feedback instantané.</div>
+          </div>
+          <div class="fonction-item" onclick="afficherPanneau('itep', document.querySelectorAll('.nav-entree')[7])">
+            <div class="fi-emoji">🌿</div>
+            <div class="fi-titre">ITEP · IME · ULIS</div>
+            <div class="fi-desc">Module spécialisé pour les enseignants en structures médico-sociales. Outils adaptés aux besoins particuliers.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ▌ RECHERCHE SAVANTE ▌ -->
+    <div class="panneau" id="panneau-recherche">
+      <div class="carte">
+        <div class="carte-entete">
+          <div class="carte-icone">🔍</div>
+          <h2>Recherche savante — Sources web en direct</h2>
+          <div class="badge-live" style="font-size:11px"><span class="pulse"></span>Actif</div>
+        </div>
+        <div class="zone-saisie">
+          <div class="micro-label">Sujet ou question</div>
+          <div class="rangee">
+            <input type="text" id="q-recherche" placeholder="La République de Platon, la fission nucléaire, le romantisme allemand…">
+            <button class="btn btn-principal" onclick="lancerRecherche()">🔍 Consulter</button>
+          </div>
+        </div>
+        <div class="chargeur" id="ch-recherche" style="margin-top:14px">
+          <div class="points"><span></span><span></span><span></span></div>
+          <span class="chargeur-msg" id="ch-recherche-txt">Consultation des sources web…</span>
+        </div>
+        <div class="enveloppe-reponse" id="env-recherche" style="display:none;margin-top:18px">
+          <div class="bandeau-sources" id="src-recherche"><span class="sources-titre">🌐 Sources</span></div>
+          <div class="corps-reponse" id="rep-recherche"><div class="repos-message">La réponse s'affichera ici.</div></div>
+          <div class="barre-actions" id="bar-recherche">
+            <span class="barre-actions-lbl">Exporter :</span>
+            <button class="btn btn-imprimer btn-petit" onclick="imprimer('rep-recherche','src-recherche','Résultat de recherche')">🖨️ Imprimer</button>
+            <button class="btn btn-pdf btn-petit" onclick="exporterPDF('rep-recherche','src-recherche','Résultat de recherche')">📄 PDF</button>
+            <button class="btn btn-discret btn-petit" onclick="sauvegarder('rep-recherche','src-recherche','Recherche')">💾 Sauvegarder</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ▌ PAR DISCIPLINE ▌ -->
+    <div class="panneau" id="panneau-disciplines">
+      <div class="carte">
+        <div class="carte-entete">
+          <div class="carte-icone">🗂️</div>
+          <h2>Explorer par discipline</h2>
+        </div>
+        <div class="micro-label" style="margin-bottom:12px">Choisissez un champ du savoir</div>
+        <div class="grille-disciplines">
+          <div class="discipline" onclick="selectionDiscipline(this,'Sciences')"><span class="disc-emoji">🔬</span>Sciences</div>
+          <div class="discipline" onclick="selectionDiscipline(this,'Histoire')"><span class="disc-emoji">📜</span>Histoire</div>
+          <div class="discipline" onclick="selectionDiscipline(this,'Géographie')"><span class="disc-emoji">🌍</span>Géographie</div>
+          <div class="discipline" onclick="selectionDiscipline(this,'Mathématiques')"><span class="disc-emoji">📐</span>Mathématiques</div>
+          <div class="discipline" onclick="selectionDiscipline(this,'Littérature')"><span class="disc-emoji">📖</span>Littérature</div>
+          <div class="discipline" onclick="selectionDiscipline(this,'Philosophie')"><span class="disc-emoji">🤔</span>Philosophie</div>
+          <div class="discipline" onclick="selectionDiscipline(this,'Arts')"><span class="disc-emoji">🎨</span>Arts</div>
+          <div class="discipline" onclick="selectionDiscipline(this,'Technologie')"><span class="disc-emoji">💻</span>Technologie</div>
+          <div class="discipline" onclick="selectionDiscipline(this,'Économie')"><span class="disc-emoji">📊</span>Économie</div>
+          <div class="discipline" onclick="selectionDiscipline(this,'Droit')"><span class="disc-emoji">⚖️</span>Droit</div>
+          <div class="discipline" onclick="selectionDiscipline(this,'Médecine')"><span class="disc-emoji">🩺</span>Médecine</div>
+          <div class="discipline" onclick="selectionDiscipline(this,'Langues')"><span class="disc-emoji">🌐</span>Langues</div>
+          <div class="discipline" onclick="selectionDiscipline(this,'Physique')"><span class="disc-emoji">⚛️</span>Physique</div>
+          <div class="discipline" onclick="selectionDiscipline(this,'Chimie')"><span class="disc-emoji">🧪</span>Chimie</div>
+          <div class="discipline" onclick="selectionDiscipline(this,'Biologie')"><span class="disc-emoji">🧬</span>Biologie</div>
+          <div class="discipline" onclick="selectionDiscipline(this,'Astronomie')"><span class="disc-emoji">🔭</span>Astronomie</div>
+          <div class="discipline" onclick="selectionDiscipline(this,'Psychologie')"><span class="disc-emoji">🧠</span>Psychologie</div>
+          <div class="discipline" onclick="selectionDiscipline(this,'Musique')"><span class="disc-emoji">🎵</span>Musique</div>
+          <div class="discipline" onclick="selectionDiscipline(this,'Sport')"><span class="disc-emoji">🏆</span>Sport</div>
+          <div class="discipline" onclick="selectionDiscipline(this,'Environnement')"><span class="disc-emoji">🌱</span>Environnement</div>
+        </div>
+        <div style="margin-top:20px" class="zone-saisie">
+          <div class="micro-label">Précisez le sous-thème</div>
+          <div class="rangee">
+            <input type="text" id="q-disc-sous" placeholder="ex : la mitose, les Lumières, les équations différentielles…">
+            <button class="btn btn-principal" onclick="rechercheParDiscipline()">🔭 Explorer</button>
+          </div>
+        </div>
+        <div class="chargeur" id="ch-disciplines" style="margin-top:14px">
+          <div class="points"><span></span><span></span><span></span></div>
+          <span class="chargeur-msg">Exploration en cours…</span>
+        </div>
+        <div class="enveloppe-reponse" id="env-disciplines" style="display:none;margin-top:18px">
+          <div class="bandeau-sources" id="src-disciplines"><span class="sources-titre">🌐 Sources</span></div>
+          <div class="corps-reponse" id="rep-disciplines"></div>
+          <div class="barre-actions" id="bar-disciplines">
+            <span class="barre-actions-lbl">Exporter :</span>
+            <button class="btn btn-imprimer btn-petit" onclick="imprimer('rep-disciplines','src-disciplines','Article disciplinaire')">🖨️ Imprimer</button>
+            <button class="btn btn-pdf btn-petit" onclick="exporterPDF('rep-disciplines','src-disciplines','Article disciplinaire')">📄 PDF</button>
+            <button class="btn btn-discret btn-petit" onclick="sauvegarder('rep-disciplines','src-disciplines','Discipline')">💾 Sauvegarder</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ▌ QUESTION LIBRE ▌ -->
+    <div class="panneau" id="panneau-question">
+      <div class="carte">
+        <div class="carte-entete">
+          <div class="carte-icone">💬</div>
+          <h2>Question libre</h2>
+        </div>
+        <div class="conseil">
+          <strong>📜 Conseil de formulation</strong>
+          Adressez-vous à Proféthos comme à un maître encyclopédiste : « Qu'est-ce que la relativité restreinte ? », « Pourquoi la mer est-elle salée ? », « Quelles furent les causes profondes de la Révolution française ? »
+        </div>
+        <div class="zone-saisie">
+          <div class="micro-label">Votre question</div>
+          <textarea id="q-libre" placeholder="Formulez ici votre question… L'IA recherchera les meilleures sources disponibles pour y répondre avec rigueur."></textarea>
+          <div class="rangee-boutons">
+            <button class="btn btn-principal" onclick="questionLibre('normale')">📖 Réponse encyclopédique</button>
+            <button class="btn btn-contour btn-petit" onclick="questionLibre('résumé')">✂️ Résumé</button>
+            <button class="btn btn-contour btn-petit" onclick="questionLibre('approfondie')">🔬 Approfondie</button>
+            <button class="btn btn-contour btn-petit" onclick="questionLibre('vulgarisée')">🎓 Vulgarisée</button>
+          </div>
+        </div>
+        <div class="chargeur" id="ch-question" style="margin-top:16px">
+          <div class="points"><span></span><span></span><span></span></div>
+          <span class="chargeur-msg" id="ch-question-txt">Consultation des sources savantes…</span>
+        </div>
+        <div class="enveloppe-reponse" id="env-question" style="display:none;margin-top:18px">
+          <div class="bandeau-sources" id="src-question"><span class="sources-titre">🌐 Sources</span></div>
+          <div class="corps-reponse" id="rep-question"></div>
+          <div class="barre-actions" id="bar-question">
+            <span class="barre-actions-lbl">Exporter :</span>
+            <button class="btn btn-imprimer btn-petit" onclick="imprimer('rep-question','src-question','Réponse encyclopédique')">🖨️ Imprimer</button>
+            <button class="btn btn-pdf btn-petit" onclick="exporterPDF('rep-question','src-question','Réponse encyclopédique')">📄 PDF</button>
+            <button class="btn btn-discret btn-petit" onclick="sauvegarder('rep-question','src-question','Question')">💾 Sauvegarder</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ▌ SÉQUENCE PÉDAGOGIQUE ▌ -->
+    <div class="panneau" id="panneau-sequence">
+      <div class="carte">
+        <div class="carte-entete">
+          <div class="carte-icone">📚</div>
+          <h2>Générateur de séquences pédagogiques</h2>
+        </div>
+        <p style="font-family:'Crimson Pro',serif;font-size:15px;font-style:italic;color:var(--acier);margin-bottom:24px">Du Cours Préparatoire au Doctorat — pour toutes les disciplines — prêtes à imprimer ou exporter.</p>
+        <div class="grille-form">
+          <div class="grille-form col-2">
+            <div class="champ">
+              <div class="champ-label">Matière / Discipline</div>
+              <input type="text" id="s-matiere" placeholder="ex : Histoire, Mathématiques, SVT, Philosophie…">
+            </div>
+            <div class="champ">
+              <div class="champ-label">Sujet de la séquence</div>
+              <input type="text" id="s-sujet" placeholder="ex : La Révolution industrielle, les intégrales…">
+            </div>
+          </div>
+          <div class="grille-form col-3">
+            <div class="champ">
+              <div class="champ-label">Niveau</div>
+              <select id="s-niveau">
+                <optgroup label="1er degré"><option>CP</option><option>CE1</option><option>CE2</option><option>CM1</option><option>CM2</option></optgroup>
+                <optgroup label="Collège"><option>6ème</option><option>5ème</option><option>4ème</option><option>3ème</option></optgroup>
+                <optgroup label="Lycée"><option>2nde</option><option>1ère</option><option>Terminale</option></optgroup>
+                <optgroup label="Supérieur"><option>Licence 1</option><option>Licence 2</option><option>Licence 3</option><option>Master 1</option><option>Master 2</option><option>Doctorat</option></optgroup>
+              </select>
+            </div>
+            <div class="champ">
+              <div class="champ-label">Nombre de séances</div>
+              <select id="s-seances"><option>3 séances</option><option>4 séances</option><option selected>5 séances</option><option>6 séances</option><option>8 séances</option></select>
+            </div>
+            <div class="champ">
+              <div class="champ-label">Durée par séance</div>
+              <select id="s-duree"><option>30 min</option><option>45 min</option><option selected>55 min</option><option>1h30</option><option>2h (TP)</option></select>
+            </div>
+          </div>
+          <div class="champ">
+            <div class="champ-label">Objectifs & compétences <span style="font-weight:300;text-transform:none;letter-spacing:0;font-style:italic">(optionnel)</span></div>
+            <textarea id="s-objectifs" style="min-height:70px" placeholder="ex : Maîtriser l'analyse documentaire, comprendre les causalités historiques, démontrer un théorème…"></textarea>
+          </div>
+          <div class="grille-form col-2">
+            <div class="champ">
+              <div class="champ-label">Approche pédagogique</div>
+              <select id="s-approche">
+                <option>Cours magistral + exercices</option>
+                <option>Pédagogie active (îlots)</option>
+                <option>Classe inversée</option>
+                <option>Socioconstructivisme</option>
+                <option>Pédagogie par projet</option>
+                <option>Approche par compétences</option>
+                <option>Mixte (magistral + actif)</option>
+              </select>
+            </div>
+            <div class="champ">
+              <div class="champ-label">Modalité d'évaluation</div>
+              <select id="s-eval">
+                <option>Contrôle écrit final</option>
+                <option>Évaluation formative continue</option>
+                <option>Production / exposé oral</option>
+                <option>Portfolio</option>
+                <option>QCM + développement</option>
+                <option>Sans évaluation formelle</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <button class="btn btn-or" onclick="genererSequence()" style="font-size:15px;padding:15px 38px">✨ Générer la séquence</button>
+          </div>
+        </div>
+      </div>
+      <div class="chargeur" id="ch-sequence">
+        <div class="points"><span></span><span></span><span></span></div>
+        <span class="chargeur-msg">Élaboration de votre séquence pédagogique…</span>
+      </div>
+      <div id="seq-resultat" style="display:none">
+        <div class="carte">
+          <div class="carte-entete">
+            <div class="carte-icone">📄</div>
+            <h2>Séquence pédagogique générée</h2>
+          </div>
+          <div class="enveloppe-reponse">
+            <div class="corps-reponse" id="rep-sequence"></div>
+            <div class="barre-actions visible">
+              <span class="barre-actions-lbl">Exporter :</span>
+              <button class="btn btn-imprimer btn-petit" onclick="imprimerSeq()">🖨️ Imprimer</button>
+              <button class="btn btn-pdf btn-petit" onclick="exporterSeqPDF()">📄 PDF</button>
+              <button class="btn btn-discret btn-petit" onclick="sauvegarderSeq()">💾 Sauvegarder</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ▌ BIBLIOTHÈQUE ▌ -->
+    <div class="panneau" id="panneau-bibliotheque">
+
+      <!-- En-tête & stats -->
+      <div class="biblio-header">
+        <div>
+          <div class="biblio-header-titre">Ma bibliothèque</div>
+          <div class="biblio-header-sub">Vos ressources sauvegardées · stockage local sur cet appareil</div>
+        </div>
+        <div class="biblio-header-stats">
+          <div class="bh-stat"><span id="bh-total">0</span><small>documents</small></div>
+          <div class="bh-stat"><span id="bh-cat-count">0</span><small>catégories</small></div>
+        </div>
+      </div>
+
+      <!-- Barre d'outils globale -->
+      <div class="carte" style="padding:18px 24px">
+        <div class="biblio-toolbar">
+          <!-- Recherche -->
+          <div style="flex:1;min-width:180px">
+            <input type="text" id="biblio-search" placeholder="🔍 Rechercher dans la bibliothèque…"
+              oninput="filtrerBibliotheque()" style="font-size:13.5px;padding:10px 14px">
+          </div>
+          <!-- Filtre catégorie -->
+          <select id="biblio-filtre-cat" onchange="filtrerBibliotheque()" style="min-width:160px;font-size:13px;padding:10px 14px">
+            <option value="">Toutes les catégories</option>
+          </select>
+          <!-- Tri -->
+          <select id="biblio-tri" onchange="filtrerBibliotheque()" style="min-width:140px;font-size:13px;padding:10px 14px">
+            <option value="date-desc">Plus récent</option>
+            <option value="date-asc">Plus ancien</option>
+            <option value="titre">Titre A→Z</option>
+            <option value="cat">Catégorie</option>
+          </select>
+          <!-- Vue -->
+          <div class="biblio-vue-toggle">
+            <button id="vue-grille-btn" class="vue-btn actif" onclick="setVueBiblio('grille')" title="Vue grille">⊞</button>
+            <button id="vue-liste-btn" class="vue-btn" onclick="setVueBiblio('liste')" title="Vue liste">☰</button>
+          </div>
+        </div>
+
+        <!-- Export global -->
+        <div class="biblio-export-bar">
+          <span class="barre-actions-lbl">Exporter la sélection ou tout :</span>
+          <button class="btn btn-petit btn-pdf" onclick="exporterBiblioGlobal('pdf')">📄 PDF global</button>
+          <button class="btn btn-petit btn-word" onclick="exporterBiblioGlobal('html')">📝 Word (.html)</button>
+          <button class="btn btn-petit btn-txt" onclick="exporterBiblioGlobal('txt')">📃 Texte brut</button>
+          <button class="btn btn-petit btn-json" onclick="exporterBiblioGlobal('json')">🗂 JSON (sauvegarde)</button>
+          <button class="btn btn-petit" style="background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd" onclick="importerBiblioJSON()">⬆ Importer JSON</button>
+          <input type="file" id="biblio-import-file" accept=".json" style="display:none" onchange="lireImportJSON(event)">
+          <button class="btn btn-discret btn-petit" onclick="viderBibliotheque()" style="margin-left:auto">🗑 Vider tout</button>
+        </div>
+      </div>
+
+      <!-- Catégories pills -->
+      <div class="biblio-cats-row" id="biblio-cats-row"></div>
+
+      <!-- Grille de documents -->
+      <div id="grille-biblio" class="grille-biblio">
+        <div class="biblio-vide">Votre bibliothèque est vide.<br>Sauvegardez vos recherches depuis les autres sections.</div>
+      </div>
+
+      <!-- Modal export item -->
+      <div id="modal-export" class="modal-overlay" style="display:none" onclick="fermerModalExport(event)">
+        <div class="modal-boite" onclick="event.stopPropagation()">
+          <div class="modal-titre" id="modal-export-titre">Exporter le document</div>
+          <div class="modal-sous-titre" id="modal-export-sous"></div>
+          <div class="modal-formats">
+            <div class="format-choix" onclick="exporterItem('pdf')">
+              <div class="format-icon">📄</div>
+              <div class="format-nom">PDF</div>
+              <div class="format-desc">Imprimable, mise en page soignée</div>
+            </div>
+            <div class="format-choix" onclick="exporterItem('html')">
+              <div class="format-icon">📝</div>
+              <div class="format-nom">Word / HTML</div>
+              <div class="format-desc">Ouvrable dans Word, LibreOffice</div>
+            </div>
+            <div class="format-choix" onclick="exporterItem('txt')">
+              <div class="format-icon">📃</div>
+              <div class="format-nom">Texte brut</div>
+              <div class="format-desc">Simple, universel, léger</div>
+            </div>
+            <div class="format-choix" onclick="exporterItem('md')">
+              <div class="format-icon">✍️</div>
+              <div class="format-nom">Markdown</div>
+              <div class="format-desc">Pour Notion, Obsidian, GitHub…</div>
+            </div>
+          </div>
+          <div style="text-align:right;margin-top:18px">
+            <button class="btn btn-discret btn-petit" onclick="document.getElementById('modal-export').style.display='none'">Fermer</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ▌ QUIZ INTERACTIF ▌ -->
+    <div class="panneau" id="panneau-quiz">
+      <div class="carte">
+        <div class="carte-entete">
+          <div class="carte-icone">🎯</div>
+          <h2>Quiz interactif & animé</h2>
+        </div>
+        <p style="font-family:'Crimson Pro',serif;font-size:15px;font-style:italic;color:var(--acier);margin-bottom:22px">Créez un quiz sur n'importe quel sujet ou liez-le à une séquence existante. Questions à choix multiples, minuteur, feedback savant, score final.</p>
+
+        <!-- Config -->
+        <div id="quiz-config">
+          <div class="micro-label" style="margin-bottom:12px">Source du quiz</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">
+            <div class="quiz-option-source actif" id="src-libre-opt" onclick="selectionnerSourceQuiz('libre')">
+              <span class="qos-icon">✍️</span>
+              <div>
+                <div style="font-weight:500;margin-bottom:2px">Sujet libre</div>
+                <div style="font-size:12px;color:var(--ardoise);font-family:'Crimson Pro',serif;font-style:italic">Tout sujet, toute matière</div>
+              </div>
+            </div>
+            <div class="quiz-option-source" id="src-seq-opt" onclick="selectionnerSourceQuiz('sequence')">
+              <span class="qos-icon">📚</span>
+              <div>
+                <div style="font-weight:500;margin-bottom:2px">Lié à ma dernière séquence</div>
+                <div style="font-size:12px;color:var(--ardoise);font-family:'Crimson Pro',serif;font-style:italic">Reprend le sujet généré</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="quiz-sujet-zone" class="zone-saisie">
+            <div class="micro-label">Sujet du quiz</div>
+            <input type="text" id="quiz-sujet-input" placeholder="ex : La Révolution française, les fractions, la photosynthèse…">
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:16px">
+            <div class="champ">
+              <div class="champ-label">Niveau</div>
+              <select id="quiz-niveau">
+                <option>CP–CE2</option><option>CM1–CM2</option>
+                <option>6ème–5ème</option><option>4ème–3ème</option>
+                <option selected>2nde–Terminale</option>
+                <option>Supérieur</option><option>Tout public</option>
+              </select>
+            </div>
+            <div class="champ">
+              <div class="champ-label">Nombre de questions</div>
+              <select id="quiz-nb">
+                <option value="5">5 questions</option>
+                <option value="8">8 questions</option>
+                <option value="10" selected>10 questions</option>
+                <option value="15">15 questions</option>
+                <option value="20">20 questions</option>
+              </select>
+            </div>
+            <div class="champ">
+              <div class="champ-label">Minuteur par question</div>
+              <select id="quiz-timer-val">
+                <option value="0">Sans minuteur</option>
+                <option value="15">15 secondes</option>
+                <option value="20" selected>20 secondes</option>
+                <option value="30">30 secondes</option>
+                <option value="45">45 secondes</option>
+                <option value="60">60 secondes</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top:18px">
+            <button class="btn btn-or" onclick="genererQuiz()" style="font-size:15px;padding:14px 36px">🎯 Générer le quiz</button>
+          </div>
+        </div>
+
+        <div class="chargeur" id="ch-quiz" style="margin-top:16px">
+          <div class="points"><span></span><span></span><span></span></div>
+          <span class="chargeur-msg" id="ch-quiz-txt">Élaboration du quiz…</span>
+        </div>
+      </div>
+
+      <!-- Scène du quiz -->
+      <div id="quiz-scene-wrap" style="display:none">
+        <div class="quiz-scene" id="quiz-scene">
+          <div class="quiz-progression" id="quiz-prog"></div>
+          <div class="quiz-timer" id="quiz-timer-display" style="display:none"></div>
+          <div class="quiz-numero" id="quiz-num"></div>
+          <div class="quiz-question quiz-question-anim" id="quiz-q"></div>
+          <div class="quiz-choix" id="quiz-choix"></div>
+          <div class="quiz-feedback" id="quiz-feedback"></div>
+          <div class="quiz-nav">
+            <button class="btn btn-contour btn-petit" id="quiz-btn-suivant" onclick="suivantQuestion()" style="display:none">
+              Suivant →
+            </button>
+          </div>
+        </div>
+
+        <!-- Score final -->
+        <div class="quiz-score" id="quiz-score">
+          <div class="score-couronne" id="score-emoji">🏆</div>
+          <div class="score-note" id="score-note"></div>
+          <div class="score-mention" id="score-mention"></div>
+          <div class="score-detail">
+            <div class="score-detail-item"><strong id="score-bonnes"></strong>bonnes réponses</div>
+            <div class="score-detail-item"><strong id="score-total"></strong>questions</div>
+            <div class="score-detail-item"><strong id="score-pct"></strong>%</div>
+          </div>
+          <div class="rangee-boutons" style="justify-content:center">
+            <button class="btn btn-or" onclick="relancerQuiz()">🔄 Rejouer</button>
+            <button class="btn btn-contour" onclick="nouveauQuiz()">✨ Nouveau quiz</button>
+            <button class="btn btn-imprimer btn-petit" onclick="exporterQuizPDF()">🖨️ Exporter PDF</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ▌ ITEP · IME · ULIS ▌ -->
+    <div class="panneau" id="panneau-itep">
+      <div class="carte">
+        <div class="carte-entete">
+          <div class="carte-icone">🌿</div>
+          <h2>ITEP · IME · ULIS — Pédagogie adaptée</h2>
+        </div>
+        <p style="font-family:'Crimson Pro',serif;font-size:15px;font-style:italic;color:var(--acier);margin-bottom:22px">Module conçu pour les enseignants exerçant en structures médico-sociales et dispositifs inclusifs. Tous les outils de Proféthos, adaptés aux besoins spécifiques de chaque profil.</p>
+
+        <!-- Choix structure -->
+        <div class="micro-label" style="margin-bottom:10px">Votre structure</div>
+        <div class="itep-tabs">
+          <button class="itep-tab" data-type="ITEP" onclick="selectionnerStructure(this,'ITEP')">
+            🌿 ITEP — Troubles du comportement
+          </button>
+          <button class="itep-tab" data-type="IME" onclick="selectionnerStructure(this,'IME')">
+            🤝 IME — Déficience intellectuelle
+          </button>
+          <button class="itep-tab" data-type="ULIS" onclick="selectionnerStructure(this,'ULIS')">
+            🏫 ULIS — Inclusion scolaire
+          </button>
+        </div>
+
+        <!-- Contexte dynamique -->
+        <div class="itep-contexte" id="ctx-ITEP">
+          <div class="itep-contexte-titre">Institut Thérapeutique Éducatif et Pédagogique</div>
+          <div class="itep-contexte-desc">Accueil d'enfants et adolescents présentant des troubles du comportement, de la conduite et des troubles associés. L'enseignant travaille en étroite collaboration avec les équipes thérapeutiques. Priorité à la stabilisation émotionnelle, la confiance et l'accrochage scolaire.</div>
+        </div>
+        <div class="itep-contexte" id="ctx-IME">
+          <div class="itep-contexte-titre">Institut Médico-Éducatif</div>
+          <div class="itep-contexte-desc">Accueil de jeunes présentant une déficience intellectuelle, légère à sévère, avec ou sans troubles associés (TSA, TDI). Pédagogie différenciée, apprentissages fonctionnels, soutien à l'autonomie et à l'inclusion partielle dans le milieu ordinaire.</div>
+        </div>
+        <div class="itep-contexte" id="ctx-ULIS">
+          <div class="itep-contexte-titre">Unité Localisée pour l'Inclusion Scolaire</div>
+          <div class="itep-contexte-desc">Dispositif intégré dans un établissement scolaire ordinaire pour des élèves aux besoins éducatifs particuliers (handicap cognitif, sensoriel, moteur, TSA). L'enseignant coordonne les temps d'inclusion et conçoit des supports différenciés en lien avec les enseignants ordinaires.</div>
+        </div>
+
+        <!-- Profil des élèves -->
+        <div id="itep-profil-section" style="display:none;margin-top:18px">
+          <div class="micro-label" style="margin-bottom:10px">Profil(s) des élèves concernés <span style="font-weight:300;text-transform:none;letter-spacing:0">(optionnel, pour une meilleure adaptation)</span></div>
+          <div class="itep-profil-tags" id="itep-profil-tags">
+            <!-- rempli dynamiquement -->
+          </div>
+        </div>
+
+        <!-- Module à générer -->
+        <div id="itep-module-section" style="display:none;margin-top:20px">
+          <div class="micro-label" style="margin-bottom:12px">Que souhaitez-vous créer ?</div>
+          <div class="itep-modules" id="itep-modules-grille">
+            <!-- rempli dynamiquement -->
+          </div>
+
+          <!-- Paramètres -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px">
+            <div class="champ">
+              <div class="champ-label">Sujet / Thème</div>
+              <input type="text" id="itep-sujet" placeholder="ex : les couleurs, lire l'heure, les émotions…">
+            </div>
+            <div class="champ">
+              <div class="champ-label">Âge / niveau approximatif</div>
+              <select id="itep-age">
+                <option>6–8 ans</option><option>8–10 ans</option>
+                <option selected>10–14 ans</option><option>14–18 ans</option>
+                <option>Adulte (ESAT, foyer)</option>
+              </select>
+            </div>
+          </div>
+          <div class="champ" style="margin-top:14px">
+            <div class="champ-label">Besoins spécifiques ou contraintes <span style="font-weight:300;text-transform:none;letter-spacing:0">(optionnel)</span></div>
+            <textarea id="itep-besoins" style="min-height:68px" placeholder="ex : utilise des pictogrammes, évite les textes longs, adapte pour un élève non-lecteur, propose des alternatives orales…"></textarea>
+          </div>
+          <div style="margin-top:18px">
+            <button class="btn btn-principal" onclick="genererRessourceITEP()" style="font-size:15px;padding:14px 36px">🌿 Générer la ressource</button>
+          </div>
+        </div>
+
+        <div class="chargeur" id="ch-itep" style="margin-top:16px">
+          <div class="points"><span></span><span></span><span></span></div>
+          <span class="chargeur-msg" id="ch-itep-txt">Élaboration de la ressource adaptée…</span>
+        </div>
+      </div>
+
+      <!-- Résultat ITEP -->
+      <div id="itep-resultat" style="display:none">
+        <div class="carte">
+          <div class="carte-entete">
+            <div class="carte-icone">📄</div>
+            <h2 id="itep-resultat-titre">Ressource adaptée générée</h2>
+          </div>
+          <div class="enveloppe-reponse">
+            <div class="corps-reponse" id="rep-itep"></div>
+            <div class="barre-actions visible">
+              <span class="barre-actions-lbl">Exporter :</span>
+              <button class="btn btn-imprimer btn-petit" onclick="imprimer('rep-itep','','Ressource adaptée')">🖨️ Imprimer</button>
+              <button class="btn btn-pdf btn-petit" onclick="exporterPDF('rep-itep','','Ressource adaptée')">📄 PDF</button>
+              <button class="btn btn-discret btn-petit" onclick="sauvegarder('rep-itep','','ITEP/IME/ULIS')">💾 Sauvegarder</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div><!-- /coquille -->
+
+<!-- ════════ OVERLAY IMPRESSION ════════ -->
+<div id="impression-overlay">
+  <div class="imp-entete">
+    <div>
+      <div class="imp-marque">Prof<em>éthos</em></div>
+      <div class="imp-devise">scientia · magistra vitae</div>
+    </div>
+    <div class="imp-date-hdr" id="imp-date"></div>
+  </div>
+  <div class="imp-corps" id="imp-corps"></div>
+  <div class="imp-sources" id="imp-sources" style="display:none">
+    <h4>🌐 Sources consultées</h4>
+    <div id="imp-sources-liste"></div>
+  </div>
+  <div class="imp-pied">
+    <span>Proféthos — L'assistant pédagogique savant</span>
+    <span id="imp-pied-date"></span>
+  </div>
+  <div class="imp-actions">
+    <button class="imp-btn-impr" onclick="window.print()">🖨️ Imprimer / Enregistrer en PDF</button>
+    <button class="imp-btn-fermer" onclick="fermerImpression()">✕ Fermer</button>
+  </div>
+</div>
+
+<!-- ════════ TOASTS ════════ -->
+<div class="toasts" id="toasts"></div>
+
+<!-- Overlay sidebar mobile -->
+<div id="overlay-sidebar" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:149" onclick="basculerSidebar()"></div>
+
+<script>
+'use strict';
+
+// ══════════════════════════════════════
+//  ÉTAT
+// ══════════════════════════════════════
+let disciplineActive = '';
+let derniereSeq = null;
+let dernieresSources = {};
+let deferredInstall = null;
+
+// ══════════════════════════════════════
+//  BASE DE DONNÉES (IndexedDB)
+// ══════════════════════════════════════
+const NOM_DB = 'profetos_db', VER_DB = 1;
+let db;
+
+function ouvrirDB() {
+  return new Promise((res, rej) => {
+    const req = indexedDB.open(NOM_DB, VER_DB);
+    req.onupgradeneeded = e => {
+      const d = e.target.result;
+      if (!d.objectStoreNames.contains('bibliotheque'))
+        d.createObjectStore('bibliotheque', { keyPath: 'id', autoIncrement: true });
+      if (!d.objectStoreNames.contains('historique'))
+        d.createObjectStore('historique', { keyPath: 'id', autoIncrement: true });
+    };
+    req.onsuccess = e => { db = e.target.result; res(db); };
+    req.onerror = () => rej(req.error);
+  });
+}
+const dbAjouter = (store, data) => new Promise((res,rej)=>{const tx=db.transaction(store,'readwrite');const r=tx.objectStore(store).add(data);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});
+const dbTout = (store) => new Promise((res,rej)=>{const tx=db.transaction(store,'readonly');const r=tx.objectStore(store).getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});
+const dbSupprimer = (store,id) => new Promise((res,rej)=>{const tx=db.transaction(store,'readwrite');const r=tx.objectStore(store).delete(id);r.onsuccess=()=>res();r.onerror=()=>rej(r.error);});
+const dbVider = (store) => new Promise((res,rej)=>{const tx=db.transaction(store,'readwrite');const r=tx.objectStore(store).clear();r.onsuccess=()=>res();r.onerror=()=>rej(r.error);});
+
+// ══════════════════════════════════════
+//  NAVIGATION
+// ══════════════════════════════════════
+function afficherPanneau(nom, btn) {
+  document.querySelectorAll('.panneau').forEach(p => p.classList.remove('actif'));
+  document.querySelectorAll('.nav-entree').forEach(b => b.classList.remove('active'));
+  document.getElementById('panneau-' + nom).classList.add('actif');
+  if (btn) btn.classList.add('active');
+  if (nom === 'bibliotheque') afficherBibliotheque();
+  fermerSidebarMobile();
+}
+
+function basculerSidebar() {
+  const sb = document.getElementById('sidebar');
+  const ov = document.getElementById('overlay-sidebar');
+  const ouvert = sb.classList.toggle('ouvert');
+  ov.style.display = ouvert ? 'block' : 'none';
+}
+function fermerSidebarMobile() {
+  if (window.innerWidth <= 780) {
+    document.getElementById('sidebar').classList.remove('ouvert');
+    document.getElementById('overlay-sidebar').style.display = 'none';
+  }
+}
+
+function selectionDiscipline(el, nom) {
+  document.querySelectorAll('.discipline').forEach(c => c.classList.remove('actif'));
+  el.classList.add('actif');
+  disciplineActive = nom;
+}
+
+// ══════════════════════════════════════
+//  API CLAUDE — Web Search
+// ══════════════════════════════════════
+async function appelClaudeWebSearch(invite, systeme, idChargeur) {
+  const etapes = [
+    '🌐 Lancement de la recherche web…',
+    '📡 Consultation des sources…',
+    '🔍 Analyse et vérification…',
+    '✍️ Rédaction de la réponse…',
+  ];
+  let i = 0;
+  const msgEl = document.getElementById(idChargeur + '-txt') ||
+                document.querySelector('#' + idChargeur + ' .chargeur-msg');
+  const intervalle = setInterval(() => { i = (i+1) % etapes.length; if (msgEl) msgEl.textContent = etapes[i]; }, 2200);
+  try {
+    const rep = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 2000,
+        system: systeme,
+        tools: [{ type: 'web_search_20250305', name: 'web_search' }],
+        messages: [{ role: 'user', content: invite }]
+      })
+    });
+    const data = await rep.json();
+    clearInterval(intervalle);
+    if (data.error) throw new Error(data.error.message);
+    return analyserReponse(data);
+  } catch(e) { clearInterval(intervalle); throw e; }
+}
+
+async function appelClaude(invite, systeme) {
+  const rep = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 2400,
+      system: systeme,
+      messages: [{ role: 'user', content: invite }]
+    })
+  });
+  const data = await rep.json();
+  if (data.error) throw new Error(data.error.message);
+  return data.content.map(c => c.text || '').join('');
+}
+
+function analyserReponse(data) {
+  let texte = '';
+  const sources = [];
+  for (const bloc of data.content) {
+    if (bloc.type === 'text') texte += bloc.text;
+    try {
+      const inp = bloc.input || bloc.content;
+      if (typeof inp === 'string') {
+        const p = JSON.parse(inp);
+        if (p.results) p.results.forEach(r => { if (r.url && r.title) sources.push({ titre: r.title, url: r.url }); });
+      }
+    } catch(_) {}
+  }
+  const urlReg = /https?:\/\/[^\s\)\"]+/g;
+  (texte.match(urlReg) || []).forEach(url => {
+    try {
+      const dom = new URL(url).hostname.replace('www.', '');
+      if (!sources.find(s => s.url === url)) sources.push({ titre: dom, url });
+    } catch(_) {}
+  });
+  return { texte, sources };
+}
+
+// ══════════════════════════════════════
+//  RENDU MARKDOWN → HTML
+// ══════════════════════════════════════
+function md(t) {
+  return t
+    .replace(/^### (.+)$/gm, '<h3>$1</h3>')
+    .replace(/^## (.+)$/gm,  '<h3>$1</h3>')
+    .replace(/^# (.+)$/gm,   '<h3>$1</h3>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g,     '<em>$1</em>')
+    .replace(/^---+$/gm, '<hr>')
+    .replace(/^[-•] (.+)$/gm, '<li>$1</li>')
+    .replace(/(<li>.*<\/li>\n?)+/g, m => '<ul>' + m + '</ul>')
+    .replace(/^\d+\. (.+)$/gm, '<li>$1</li>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\)]+)\)/g, '<a href="$2" target="_blank">$1</a>')
+    .replace(/\n\n/g, '</p><p>')
+    .replace(/^(?!<[hul]|<li|<hr|<a)(.+)$/gm, '<p>$1</p>');
+}
+
+// ══════════════════════════════════════
+//  HELPERS UI
+// ══════════════════════════════════════
+function setChargeur(id, actif) {
+  const el = document.getElementById(id);
+  if (el) el.className = 'chargeur' + (actif ? ' actif' : '');
+}
+
+function afficherResultat(envId, repId, srcId, barId, texte, sources) {
+  document.getElementById(envId).style.display = 'block';
+  document.getElementById(repId).innerHTML = md(texte);
+  document.getElementById(barId).classList.add('visible');
+  dernieresSources[repId] = sources;
+  const srcEl = document.getElementById(srcId);
+  if (sources && sources.length) {
+    srcEl.classList.add('visible');
+    srcEl.innerHTML = `<span class="sources-titre">🌐 Sources</span>` +
+      sources.slice(0,8).map(s =>
+        `<a class="source-pastille" href="${s.url}" target="_blank" rel="noopener">${s.titre}</a>`
+      ).join('');
+  } else srcEl.classList.remove('visible');
+}
+
+function afficherErreur(repId, msg) {
+  document.getElementById(repId).innerHTML =
+    `<div style="color:#b91c1c;font-family:'Jost',sans-serif;font-size:14px">❌ ${msg}<br><small style="color:var(--ardoise)">Vérifiez votre connexion et réessayez.</small></div>`;
+}
+
+function notification(msg, type='info') {
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.textContent = msg;
+  document.getElementById('toasts').appendChild(el);
+  setTimeout(() => el.remove(), 3600);
+}
+
+// ══════════════════════════════════════
+//  ACTIONS
+// ══════════════════════════════════════
+async function lancerRecherche() {
+  const q = document.getElementById('q-recherche').value.trim();
+  if (!q) return;
+  setChargeur('ch-recherche', true);
+  document.getElementById('env-recherche').style.display = 'none';
+  try {
+    const { texte, sources } = await appelClaudeWebSearch(q,
+      `Tu es Proféthos, un assistant pédagogique encyclopédique d'excellence. Utilise la recherche web pour fonder ta réponse sur les sources les plus récentes et fiables. Réponds avec rigueur académique, en structurant avec des titres (##), du gras, des listes. Cite tes sources. Toujours en français.`,
+      'ch-recherche');
+    afficherResultat('env-recherche','rep-recherche','src-recherche','bar-recherche', texte, sources);
+    ajouterHistorique(q, 'Recherche', texte, sources);
+  } catch(e) {
+    document.getElementById('env-recherche').style.display = 'block';
+    afficherErreur('rep-recherche', e.message);
+  }
+  setChargeur('ch-recherche', false);
+}
+
+async function rechercheParDiscipline() {
+  const sous = document.getElementById('q-disc-sous').value.trim();
+  if (!disciplineActive) { notification('Veuillez sélectionner une discipline', 'erreur'); return; }
+  const sujet = sous ? `${disciplineActive} — ${sous}` : disciplineActive;
+  setChargeur('ch-disciplines', true);
+  document.getElementById('env-disciplines').style.display = 'none';
+  try {
+    const { texte, sources } = await appelClaudeWebSearch(
+      `Rédige un article encyclopédique rigoureux sur : ${sujet}`,
+      `Tu es Proféthos, encyclopédiste spécialisé en ${disciplineActive}. Utilise la recherche web pour t'appuyer sur les sources les plus récentes et fiables. Rédige avec rigueur académique : titres (##), définitions, exemples, contexte historique, listes. Cite tes sources. Toujours en français.`,
+      'ch-disciplines');
+    afficherResultat('env-disciplines','rep-disciplines','src-disciplines','bar-disciplines', texte, sources);
+    ajouterHistorique(sujet, disciplineActive, texte, sources);
+  } catch(e) {
+    document.getElementById('env-disciplines').style.display = 'block';
+    afficherErreur('rep-disciplines', e.message);
+  }
+  setChargeur('ch-disciplines', false);
+}
+
+async function questionLibre(mode = 'normale') {
+  const q = document.getElementById('q-libre').value.trim();
+  if (!q) { notification('Veuillez formuler une question', 'erreur'); return; }
+  const instructions = {
+    résumé:      'Réponds très concisément (2-3 paragraphes, l\'essentiel uniquement).',
+    approfondie: 'Réponds de manière exhaustive et rigoureuse, avec beaucoup de détails, d\'exemples et de références savantes.',
+    vulgarisée:  'Réponds clairement, sans jargon inutile, de façon accessible à un public non spécialiste.',
+    normale:     ''
+  };
+  setChargeur('ch-question', true);
+  document.getElementById('env-question').style.display = 'none';
+  try {
+    const { texte, sources } = await appelClaudeWebSearch(q,
+      `Tu es Proféthos, assistant pédagogique encyclopédique de haute exigence. Utilise la recherche web pour des réponses actuelles et vérifiées. ${instructions[mode]} Structure avec titres (##), gras, listes. Cite tes sources. Toujours en français.`,
+      'ch-question');
+    afficherResultat('env-question','rep-question','src-question','bar-question', texte, sources);
+    ajouterHistorique(q, 'Question', texte, sources);
+  } catch(e) {
+    document.getElementById('env-question').style.display = 'block';
+    afficherErreur('rep-question', e.message);
+  }
+  setChargeur('ch-question', false);
+}
+
+async function genererSequence() {
+  const matiere  = document.getElementById('s-matiere').value.trim();
+  const sujet    = document.getElementById('s-sujet').value.trim();
+  if (!matiere || !sujet) { notification('Indiquez la matière et le sujet', 'erreur'); return; }
+  const niveau   = document.getElementById('s-niveau').value;
+  const seances  = document.getElementById('s-seances').value;
+  const duree    = document.getElementById('s-duree').value;
+  const objectifs= document.getElementById('s-objectifs').value.trim();
+  const approche = document.getElementById('s-approche').value;
+  const evaluation=document.getElementById('s-eval').value;
+  derniereSeq = { matiere, sujet, niveau, seances, duree, approche, evaluation };
+  setChargeur('ch-sequence', true);
+  document.getElementById('seq-resultat').style.display = 'none';
+  const invite = `Génère une séquence pédagogique complète et rigoureuse :
+- Matière : ${matiere}
+- Sujet : ${sujet}
+- Niveau : ${niveau}
+- Séances : ${seances} × ${duree}
+- Approche : ${approche}
+- Évaluation : ${evaluation}
+${objectifs ? `- Objectifs : ${objectifs}` : ''}
+
+Structure obligatoire :
+## Titre officiel de la séquence
+## Objectifs généraux
+## Compétences du référentiel national
+## Déroulement des séances
+(Pour chaque séance : numéro, titre, objectif spécifique, phase d'amorce, développement, bilan/institutionnalisation, activités des élèves, ressources et supports)
+## Modalités d'évaluation
+## Différenciation pédagogique`;
+  try {
+    const texte = await appelClaude(invite,
+      `Tu es Proféthos, conseiller pédagogique expert pour tous niveaux (primaire au supérieur). Tes séquences sont rigoureuses, conformes aux programmes nationaux français, innovantes et immédiatement utilisables en classe. Structure avec titres ##, listes précises, sections clairement délimitées. En français.`);
+    derniereSeq.texte = texte;
+    document.getElementById('rep-sequence').innerHTML = md(texte);
+    document.getElementById('seq-resultat').style.display = 'block';
+    ajouterHistorique(`Séquence : ${sujet} (${niveau})`, 'Séquence', texte, []);
+  } catch(e) {
+    document.getElementById('seq-resultat').style.display = 'block';
+    afficherErreur('rep-sequence', e.message);
+  }
+  setChargeur('ch-sequence', false);
+}
+
+// ══════════════════════════════════════
+//  HISTORIQUE
+// ══════════════════════════════════════
+async function ajouterHistorique(q, cat, texte, sources) {
+  try {
+    await dbAjouter('historique', { q, cat, texte, sources: sources||[], date: new Date().toISOString() });
+    afficherHistoriqueSidebar();
+  } catch(_) {}
+}
+
+async function afficherHistoriqueSidebar() {
+  const el = document.getElementById('sidebar-recents');
+  try {
+    const tous = await dbTout('historique');
+    const recents = tous.reverse().slice(0, 15);
+    if (!recents.length) { el.innerHTML = '<div class="recents-vide">Nulle consultation pour l\'heure.</div>'; return; }
+    el.innerHTML = recents.map(h =>
+      `<div class="recent-item" onclick="chargerHistorique(${JSON.stringify(h.q).replace(/"/g,'&quot;')},${JSON.stringify(h.texte).replace(/"/g,'&quot;')})">
+        <span class="recent-cat">${h.cat.substring(0,8)}</span>
+        <span class="recent-q">${h.q}</span>
+      </div>`
+    ).join('');
+  } catch(_) {}
+}
+
+function chargerHistorique(q, texte) {
+  document.getElementById('q-libre').value = q;
+  document.getElementById('env-question').style.display = 'block';
+  document.getElementById('rep-question').innerHTML = md(texte);
+  document.getElementById('bar-question').classList.add('visible');
+  document.getElementById('src-question').classList.remove('visible');
+  document.querySelectorAll('.nav-entree')[3].click();
+}
+
+// ══════════════════════════════════════
+//  BIBLIOTHÈQUE — VERSION ENRICHIE
+// ══════════════════════════════════════
+let vueBiblio = 'grille';
+let filtreActifCat = '';
+let itemExportActuel = null;
+let tousItemsBiblio = [];
+
+async function sauvegarder(repId, srcId, cat) {
+  const texte = document.getElementById(repId).innerHTML;
+  // Trouver le titre dans le champ actif le plus pertinent
+  const champsTitre = ['#q-recherche','#q-disc-sous','#q-libre','#s-sujet','#itep-sujet'];
+  let titre = 'Document sans titre';
+  for (const sel of champsTitre) {
+    const el = document.querySelector(sel);
+    if (el && el.value.trim()) { titre = el.value.trim(); break; }
+  }
+  const sources = dernieresSources[repId] || [];
+  try {
+    await dbAjouter('bibliotheque', { titre, cat, texte, sources, date: new Date().toISOString() });
+    majCompteurBiblio();
+    notification('✅ Sauvegardé dans votre bibliothèque', 'succes');
+  } catch(_) { notification('❌ Erreur de sauvegarde', 'erreur'); }
+}
+
+async function sauvegarderSeq() {
+  if (!derniereSeq) return;
+  try {
+    await dbAjouter('bibliotheque', {
+      titre: `Séquence : ${derniereSeq.sujet} (${derniereSeq.niveau})`,
+      cat: 'Séquence',
+      texte: document.getElementById('rep-sequence').innerHTML,
+      sources: [], date: new Date().toISOString()
+    });
+    majCompteurBiblio();
+    notification('✅ Séquence sauvegardée', 'succes');
+  } catch(_) { notification('❌ Erreur', 'erreur'); }
+}
+
+async function afficherBibliotheque() {
+  try {
+    tousItemsBiblio = (await dbTout('bibliotheque')).reverse();
+    majCompteurBiblio();
+    mettreAJourFiltresCats();
+    filtrerBibliotheque();
+  } catch(_) {
+    document.getElementById('grille-biblio').innerHTML = '<div class="biblio-vide">Erreur de chargement.</div>';
+  }
+}
+
+function mettreAJourFiltresCats() {
+  // Pills catégories
+  const cats = [...new Set(tousItemsBiblio.map(i => i.cat))];
+  const row = document.getElementById('biblio-cats-row');
+  row.innerHTML = cats.map(c => {
+    const n = tousItemsBiblio.filter(i => i.cat === c).length;
+    return `<span class="cat-pill${filtreActifCat===c?' actif':''}" onclick="toggleCatPill(this,'${c}')">
+      ${catEmoji(c)} ${c} <span class="cat-pill-count">${n}</span>
+    </span>`;
+  }).join('');
+
+  // Select filtre
+  const sel = document.getElementById('biblio-filtre-cat');
+  const current = sel.value;
+  sel.innerHTML = '<option value="">Toutes les catégories</option>' +
+    cats.map(c => `<option value="${c}"${c===current?' selected':''}>${catEmoji(c)} ${c}</option>`).join('');
+
+  // Stats
+  document.getElementById('bh-total').textContent = tousItemsBiblio.length;
+  document.getElementById('bh-cat-count').textContent = cats.length;
+}
+
+function catEmoji(cat) {
+  const map = { Recherche:'🔍', Discipline:'🗂️', Question:'💬', Séquence:'📚',
+    'ITEP/IME/ULIS':'🌿', Quiz:'🎯', Thème:'📐' };
+  return map[cat] || '📄';
+}
+
+function toggleCatPill(el, cat) {
+  filtreActifCat = (filtreActifCat === cat) ? '' : cat;
+  document.getElementById('biblio-filtre-cat').value = filtreActifCat;
+  mettreAJourFiltresCats();
+  filtrerBibliotheque();
+}
+
+function filtrerBibliotheque() {
+  const recherche = (document.getElementById('biblio-search')?.value || '').toLowerCase();
+  const cat = document.getElementById('biblio-filtre-cat')?.value || '';
+  const tri = document.getElementById('biblio-tri')?.value || 'date-desc';
+
+  let items = [...tousItemsBiblio];
+  if (cat)      items = items.filter(i => i.cat === cat);
+  if (recherche) items = items.filter(i =>
+    i.titre.toLowerCase().includes(recherche) ||
+    i.texte.replace(/<[^>]*>/g,'').toLowerCase().includes(recherche)
+  );
+
+  // Tri
+  items.sort((a,b) => {
+    if (tri === 'date-desc') return new Date(b.date) - new Date(a.date);
+    if (tri === 'date-asc')  return new Date(a.date) - new Date(b.date);
+    if (tri === 'titre')     return a.titre.localeCompare(b.titre);
+    if (tri === 'cat')       return a.cat.localeCompare(b.cat);
+    return 0;
+  });
+
+  afficherItemsBiblio(items);
+}
+
+function afficherItemsBiblio(items) {
+  const el = document.getElementById('grille-biblio');
+  el.className = 'grille-biblio' + (vueBiblio === 'liste' ? ' vue-liste' : '');
+
+  if (!items.length) {
+    el.innerHTML = '<div class="biblio-vide">Aucun document trouvé.<br><span style="font-size:12px">Modifiez votre recherche ou vos filtres.</span></div>';
+    return;
+  }
+
+  el.innerHTML = items.map(item => {
+    const apercu = item.texte.replace(/<[^>]*>/g,'').substring(0, 130) + '…';
+    const d = new Date(item.date).toLocaleDateString('fr-FR', { day:'2-digit', month:'short', year:'numeric' });
+    const cardClass = 'biblio-carte' + (vueBiblio === 'liste' ? ' vue-liste' : '');
+    return `
+      <div class="${cardClass}" onclick="ouvrirItemBiblio(${item.id})">
+        <span class="bc-cat">${catEmoji(item.cat)} ${item.cat}</span>
+        <div class="bc-titre">${item.titre}</div>
+        <div class="bc-apercu">${apercu}</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;gap:8px">
+          <div class="bc-date">📅 ${d}</div>
+          <div class="bc-actions">
+            <button class="bc-action-btn exporter" onclick="event.stopPropagation();ouvrirModalExport(${item.id},'${item.titre.replace(/'/g,"\\'")}')">⬇ Exporter</button>
+            <button class="bc-action-btn suppr" onclick="event.stopPropagation();supprimerItemBiblio(${item.id})">✕</button>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function setVueBiblio(mode) {
+  vueBiblio = mode;
+  document.getElementById('vue-grille-btn').classList.toggle('actif', mode === 'grille');
+  document.getElementById('vue-liste-btn').classList.toggle('actif', mode === 'liste');
+  filtrerBibliotheque();
+}
+
+async function ouvrirItemBiblio(id) {
+  const item = tousItemsBiblio.find(i => i.id === id);
+  if (!item) return;
+  document.getElementById('q-libre').value = item.titre;
+  document.getElementById('rep-question').innerHTML = item.texte;
+  document.getElementById('env-question').style.display = 'block';
+  document.getElementById('bar-question').classList.add('visible');
+  document.getElementById('src-question').classList.remove('visible');
+  document.querySelectorAll('.nav-entree')[3].click();
+}
+
+// ── MODAL EXPORT ITEM ──────────────────
+function ouvrirModalExport(id, titre) {
+  itemExportActuel = tousItemsBiblio.find(i => i.id === id);
+  if (!itemExportActuel) return;
+  document.getElementById('modal-export-titre').textContent = 'Exporter le document';
+  document.getElementById('modal-export-sous').textContent = titre;
+  document.getElementById('modal-export').style.display = 'flex';
+}
+
+function fermerModalExport(e) {
+  if (e.target === document.getElementById('modal-export'))
+    document.getElementById('modal-export').style.display = 'none';
+}
+
+function exporterItem(format) {
+  document.getElementById('modal-export').style.display = 'none';
+  if (!itemExportActuel) return;
+  const { titre, texte, cat, date, sources } = itemExportActuel;
+  const d = new Date(date).toLocaleDateString('fr-FR', { day:'2-digit', month:'long', year:'numeric' });
+  const texteNet = texte.replace(/<[^>]*>/g, '').replace(/\n{3,}/g, '\n\n').trim();
+
+  if (format === 'pdf') {
+    ouvrirImpression(titre, texte, sources || []);
+    setTimeout(() => window.print(), 400);
+  } else if (format === 'html') {
+    telecharger(buildDocWord(titre, cat, d, texte, sources), `profetos-${slugify(titre)}.html`, 'text/html;charset=utf-8');
+  } else if (format === 'txt') {
+    telecharger(`PROFÉTHOS — ${titre}\n${cat} · ${d}\n${'─'.repeat(60)}\n\n${texteNet}`, `profetos-${slugify(titre)}.txt`, 'text/plain;charset=utf-8');
+  } else if (format === 'md') {
+    const md = texte
+      .replace(/<h3>(.*?)<\/h3>/g, '## $1\n')
+      .replace(/<strong>(.*?)<\/strong>/g, '**$1**')
+      .replace(/<em>(.*?)<\/em>/g, '*$1*')
+      .replace(/<li>(.*?)<\/li>/g, '- $1\n')
+      .replace(/<p>(.*?)<\/p>/g, '$1\n\n')
+      .replace(/<[^>]*>/g, '').trim();
+    telecharger(`# ${titre}\n\n_${cat} · ${d}_\n\n---\n\n${md}`, `profetos-${slugify(titre)}.md`, 'text/markdown;charset=utf-8');
+  }
+}
+
+// ── EXPORTS GLOBAUX ────────────────────
+async function exporterBiblioGlobal(format) {
+  const items = tousItemsBiblio;
+  if (!items.length) { notification('Bibliothèque vide', 'erreur'); return; }
+
+  if (format === 'json') {
+    const blob = JSON.stringify({ export: 'Proféthos Bibliothèque', date: new Date().toISOString(), items }, null, 2);
+    telecharger(blob, `profetos-bibliotheque-${Date.now()}.json`, 'application/json');
+    notification('✅ Export JSON téléchargé', 'succes');
+    return;
+  }
+  if (format === 'txt') {
+    const contenu = items.map(i =>
+      `═══ ${i.titre} [${i.cat}] ═══\n${new Date(i.date).toLocaleDateString('fr-FR')}\n\n` +
+      i.texte.replace(/<[^>]*>/g,'').trim() + '\n\n'
+    ).join('\n' + '─'.repeat(60) + '\n\n');
+    telecharger(`PROFÉTHOS — Bibliothèque complète\nExportée le ${new Date().toLocaleDateString('fr-FR')}\n${'═'.repeat(60)}\n\n${contenu}`,
+      `profetos-bibliotheque-${Date.now()}.txt`, 'text/plain;charset=utf-8');
+    notification('✅ Export texte téléchargé', 'succes');
+    return;
+  }
+  if (format === 'html') {
+    const corps = items.map(i =>
+      `<div style="margin-bottom:48px;page-break-inside:avoid">
+        <h2 style="font-family:Georgia;font-size:20px;color:#1e1b4b;border-bottom:1px solid #dce1ee;padding-bottom:8px;margin-bottom:16px">${catEmoji(i.cat)} ${i.titre}</h2>
+        <div style="font-size:11px;color:#8898b3;margin-bottom:16px;font-family:sans-serif">${i.cat} · ${new Date(i.date).toLocaleDateString('fr-FR',{day:'2-digit',month:'long',year:'numeric'})}</div>
+        ${i.texte}
+      </div>`
+    ).join('<hr style="border:none;border-top:2px solid #ede9fe;margin:40px 0">');
+    telecharger(buildDocWordGlobal(corps), `profetos-bibliotheque-${Date.now()}.html`, 'text/html;charset=utf-8');
+    notification('✅ Export Word/HTML téléchargé', 'succes');
+    return;
+  }
+  if (format === 'pdf') {
+    const corps = items.map(i =>
+      `<h3>${catEmoji(i.cat)} ${i.titre}</h3>
+       <div style="font-size:12px;color:#8898b3;margin-bottom:12px">${i.cat} · ${new Date(i.date).toLocaleDateString('fr-FR')}</div>
+       ${i.texte}`
+    ).join('<hr>');
+    ouvrirImpression('Bibliothèque complète — Proféthos', corps, []);
+    setTimeout(() => window.print(), 400);
+  }
+}
+
+// ── IMPORT JSON ────────────────────────
+function importerBiblioJSON() {
+  document.getElementById('biblio-import-file').click();
+}
+
+async function lireImportJSON(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    const txt = await file.text();
+    const data = JSON.parse(txt);
+    if (!data.items || !Array.isArray(data.items)) throw new Error('Format invalide');
+    let nb = 0;
+    for (const item of data.items) {
+      await dbAjouter('bibliotheque', { titre: item.titre, cat: item.cat, texte: item.texte, sources: item.sources || [], date: item.date || new Date().toISOString() });
+      nb++;
+    }
+    tousItemsBiblio = (await dbTout('bibliotheque')).reverse();
+    majCompteurBiblio();
+    mettreAJourFiltresCats();
+    filtrerBibliotheque();
+    notification(`✅ ${nb} document(s) importé(s)`, 'succes');
+  } catch(err) {
+    notification('❌ Fichier JSON invalide', 'erreur');
+  }
+  e.target.value = '';
+}
+
+// ── SUPPRESSION ────────────────────────
+async function supprimerItemBiblio(id) {
+  await dbSupprimer('bibliotheque', id);
+  tousItemsBiblio = tousItemsBiblio.filter(i => i.id !== id);
+  majCompteurBiblio();
+  mettreAJourFiltresCats();
+  filtrerBibliotheque();
+  notification('Élément supprimé');
+}
+
+async function viderBibliotheque() {
+  if (!confirm('Vider entièrement votre bibliothèque ? Cette action est irréversible.')) return;
+  await dbVider('bibliotheque');
+  tousItemsBiblio = [];
+  majCompteurBiblio();
+  mettreAJourFiltresCats();
+  filtrerBibliotheque();
+  notification('Bibliothèque vidée');
+}
+
+async function majCompteurBiblio() {
+  try {
+    const tous = await dbTout('bibliotheque');
+    document.getElementById('compteur-biblio').textContent = tous.length;
+    document.getElementById('stat-sauv').textContent = tous.length;
+    document.getElementById('bh-total').textContent = tous.length;
+  } catch(_) {}
+}
+
+// ── HELPERS EXPORT ─────────────────────
+function slugify(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').substring(0,40); }
+
+function telecharger(contenu, nom, type) {
+  const b = new Blob([contenu], { type });
+  const u = URL.createObjectURL(b);
+  const a = document.createElement('a');
+  a.href = u; a.download = nom; a.click();
+  URL.revokeObjectURL(u);
+}
+
+function buildDocWord(titre, cat, date, corps, sources) {
+  const srcHtml = sources && sources.length
+    ? `<div style="margin-top:32px;padding:14px 18px;background:#f5f3ff;border-left:4px solid #8b5cf6;border-radius:6px">
+        <h4 style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#312e81;margin-bottom:8px">Sources</h4>
+        ${sources.map(s=>`<div style="font-size:12px;color:#312e81;margin-bottom:3px">→ <a href="${s.url}">${s.titre}</a></div>`).join('')}
+       </div>` : '';
+  return `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">
+    <title>${titre}</title>
+    <style>
+      body{font-family:Georgia,serif;max-width:820px;margin:48px auto;padding:0 32px;color:#141c2e;line-height:1.9;background:#fff}
+      .entete{border-bottom:2px solid #312e81;padding-bottom:18px;margin-bottom:36px;display:flex;justify-content:space-between;align-items:flex-end}
+      .marque{font-family:Georgia,serif;font-size:22px;color:#1e1b4b}
+      .marque em{font-style:italic;color:#6d28d9}
+      .meta{font-size:11px;color:#8898b3;letter-spacing:1px;text-transform:uppercase;text-align:right}
+      h3{font-family:Georgia,serif;font-size:20px;color:#1e1b4b;margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid #dce1ee}
+      p{margin-bottom:13px;color:#3d4f6b}ul,ol{padding-left:24px;margin-bottom:13px}
+      li{margin-bottom:7px;color:#3d4f6b}strong{color:#141c2e;font-weight:700}em{color:#4c1d95}
+      hr{border:none;border-top:1px solid #dce1ee;margin:20px 0}
+      .pied{margin-top:52px;padding-top:14px;border-top:1px solid #dce1ee;font-size:11px;color:#8898b3;display:flex;justify-content:space-between;font-family:sans-serif}
+      @media print{body{background:white}}
+    </style></head><body>
+    <div class="entete">
+      <div><div class="marque">Prof<em>éthos</em></div><div style="font-size:11px;color:#8898b3;font-style:italic;margin-top:2px">scientia · magistra vitae</div></div>
+      <div class="meta">${cat}<br>${date}</div>
+    </div>
+    <h2 style="font-family:Georgia,serif;font-size:24px;color:#1e1b4b;margin-bottom:28px">${titre}</h2>
+    ${corps}${srcHtml}
+    <div class="pied"><span>Proféthos — L'assistant pédagogique savant</span><span>${date}</span></div>
+    </body></html>`;
+}
+
+function buildDocWordGlobal(corps) {
+  const d = new Date().toLocaleDateString('fr-FR',{day:'2-digit',month:'long',year:'numeric'});
+  return `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><title>Bibliothèque Proféthos</title>
+    <style>
+      body{font-family:Georgia,serif;max-width:900px;margin:48px auto;padding:0 32px;color:#141c2e;line-height:1.85}
+      .entete{border-bottom:2px solid #312e81;padding-bottom:20px;margin-bottom:48px}
+      .marque{font-family:Georgia,serif;font-size:26px;color:#1e1b4b}
+      .marque em{font-style:italic;color:#6d28d9}
+      h2{font-family:Georgia,serif;font-size:20px;color:#1e1b4b}
+      h3{font-family:Georgia,serif;font-size:18px;color:#1e1b4b;margin:22px 0 8px;padding-bottom:5px;border-bottom:1px solid #dce1ee}
+      p{margin-bottom:12px;color:#3d4f6b}ul,ol{padding-left:22px;margin-bottom:12px}
+      li{margin-bottom:6px;color:#3d4f6b}strong{color:#141c2e;font-weight:700}em{color:#4c1d95}
+      @media print{body{background:white}}
+    </style></head><body>
+    <div class="entete">
+      <div class="marque">Prof<em>éthos</em> — Bibliothèque complète</div>
+      <div style="font-size:12px;color:#8898b3;margin-top:4px;font-family:sans-serif">Exportée le ${d}</div>
+    </div>
+    ${corps}
+    </body></html>`;
+}
+
+// ══════════════════════════════════════
+//  IMPRESSION / PDF
+// ══════════════════════════════════════
+function construireSources(srcId) {
+  const el = document.getElementById(srcId);
+  if (!el) return [];
+  return Array.from(el.querySelectorAll('.source-pastille')).map(a => ({ titre: a.textContent, url: a.href }));
+}
+
+function ouvrirImpression(titre, corpHtml, sources) {
+  const maintenant = new Date().toLocaleDateString('fr-FR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  document.getElementById('imp-date').textContent = maintenant;
+  document.getElementById('imp-pied-date').textContent = 'Généré le ' + maintenant;
+  document.getElementById('imp-corps').innerHTML = corpHtml;
+  const srcSec = document.getElementById('imp-sources');
+  const srcLst = document.getElementById('imp-sources-liste');
+  if (sources && sources.length) {
+    srcSec.style.display = 'block';
+    srcLst.innerHTML = sources.map(s => `<a href="${s.url}">${s.titre} — ${s.url}</a>`).join('');
+  } else srcSec.style.display = 'none';
+  document.getElementById('impression-overlay').style.display = 'block';
+  document.body.style.overflow = 'hidden';
+}
+
+function fermerImpression() {
+  document.getElementById('impression-overlay').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+function imprimer(repId, srcId, titre) {
+  ouvrirImpression(titre, document.getElementById(repId).innerHTML, construireSources(srcId));
+}
+function exporterPDF(repId, srcId, titre) {
+  imprimer(repId, srcId, titre);
+  setTimeout(() => window.print(), 400);
+}
+function imprimerSeq() { if (derniereSeq) imprimer('rep-sequence','','Séquence — '+derniereSeq.sujet+' ('+derniereSeq.niveau+')'); }
+function exporterSeqPDF() { if (derniereSeq) exporterPDF('rep-sequence','','Séquence — '+derniereSeq.sujet+' ('+derniereSeq.niveau+')'); }
+
+// ══════════════════════════════════════
+//  QUIZ INTERACTIF
+// ══════════════════════════════════════
+let sourceQuiz = 'libre';
+let questionsQuiz = [];
+let indexQuestion = 0;
+let scoreQuiz = 0;
+let timerQuiz = null;
+let tempsRestant = 0;
+let sujetQuizActuel = '';
+
+function selectionnerSourceQuiz(src) {
+  sourceQuiz = src;
+  document.getElementById('src-libre-opt').classList.toggle('actif', src === 'libre');
+  document.getElementById('src-seq-opt').classList.toggle('actif', src === 'sequence');
+  document.getElementById('quiz-sujet-zone').style.display = src === 'libre' ? 'flex' : 'none';
+}
+
+async function genererQuiz() {
+  let sujet = '';
+  if (sourceQuiz === 'sequence') {
+    if (!derniereSeq) { notification('Générez d\'abord une séquence pédagogique', 'erreur'); return; }
+    sujet = `${derniereSeq.matiere} — ${derniereSeq.sujet} (${derniereSeq.niveau})`;
+  } else {
+    sujet = document.getElementById('quiz-sujet-input').value.trim();
+    if (!sujet) { notification('Veuillez saisir un sujet', 'erreur'); return; }
+  }
+  sujetQuizActuel = sujet;
+  const niveau = document.getElementById('quiz-niveau').value;
+  const nbQ = parseInt(document.getElementById('quiz-nb').value);
+
+  setChargeur('ch-quiz', true);
+  document.getElementById('quiz-scene-wrap').style.display = 'none';
+
+  const invite = `Génère exactement ${nbQ} questions de quiz à choix multiples sur : "${sujet}", niveau ${niveau}.
+
+Réponds UNIQUEMENT en JSON valide, sans aucun texte avant ou après, dans ce format exact :
+[
+  {
+    "question": "Texte de la question ?",
+    "choix": ["Choix A", "Choix B", "Choix C", "Choix D"],
+    "correct": 0,
+    "explication": "Explication courte et pédagogique de la bonne réponse."
+  }
+]
+
+Règles : 4 choix par question, "correct" est l'index (0-3) de la bonne réponse, questions variées et progressives, explications enrichissantes.`;
+
+  try {
+    const texte = await appelClaude(invite,
+      `Tu es Proféthos, expert en création de quiz pédagogiques. Tu génères du JSON strictement valide, sans markdown, sans commentaires, sans texte superflu. Uniquement le tableau JSON demandé.`);
+    const nettoye = texte.replace(/```json|```/g, '').trim();
+    questionsQuiz = JSON.parse(nettoye);
+    setChargeur('ch-quiz', false);
+    lancerQuiz();
+  } catch(e) {
+    setChargeur('ch-quiz', false);
+    notification('❌ Erreur de génération du quiz. Réessayez.', 'erreur');
+    console.error(e);
+  }
+}
+
+function lancerQuiz() {
+  indexQuestion = 0; scoreQuiz = 0;
+  document.getElementById('quiz-scene-wrap').style.display = 'block';
+  document.getElementById('quiz-score').classList.remove('visible');
+  document.getElementById('quiz-scene').style.display = 'flex';
+  afficherQuestion();
+}
+
+function afficherQuestion() {
+  const q = questionsQuiz[indexQuestion];
+  const total = questionsQuiz.length;
+  const pct = ((indexQuestion) / total) * 100;
+
+  // Progression
+  document.getElementById('quiz-prog').style.width = pct + '%';
+  document.getElementById('quiz-num').textContent = `Question ${indexQuestion + 1} sur ${total} · ${sujetQuizActuel}`;
+
+  // Question avec animation
+  const qEl = document.getElementById('quiz-q');
+  qEl.textContent = q.question;
+  qEl.className = 'quiz-question quiz-question-anim';
+  void qEl.offsetWidth; // force reflow
+
+  // Feedback reset
+  const fb = document.getElementById('quiz-feedback');
+  fb.className = 'quiz-feedback'; fb.textContent = '';
+
+  // Bouton suivant
+  document.getElementById('quiz-btn-suivant').style.display = 'none';
+
+  // Choix
+  const choixEl = document.getElementById('quiz-choix');
+  choixEl.innerHTML = '';
+  q.choix.forEach((c, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-btn-choix';
+    btn.innerHTML = `<span style="opacity:.6;font-size:12px;margin-right:8px">${String.fromCharCode(65+i)}.</span>${c}`;
+    btn.onclick = () => repondre(i, q.correct, q.explication);
+    choixEl.appendChild(btn);
+  });
+
+  // Minuteur
+  const timerVal = parseInt(document.getElementById('quiz-timer-val').value);
+  const timerEl = document.getElementById('quiz-timer-display');
+  if (timerVal > 0) {
+    timerEl.style.display = 'block';
+    tempsRestant = timerVal;
+    timerEl.textContent = '⏱ ' + tempsRestant;
+    timerEl.className = 'quiz-timer';
+    clearInterval(timerQuiz);
+    timerQuiz = setInterval(() => {
+      tempsRestant--;
+      timerEl.textContent = '⏱ ' + tempsRestant;
+      if (tempsRestant <= 5) timerEl.className = 'quiz-timer urgent';
+      if (tempsRestant <= 0) {
+        clearInterval(timerQuiz);
+        // Temps écoulé — révéler sans compter
+        revelerReponse(-1, q.correct, '⏱ Temps écoulé ! ' + q.explication);
+      }
+    }, 1000);
+  } else {
+    timerEl.style.display = 'none';
+    clearInterval(timerQuiz);
+  }
+}
+
+function repondre(index, correct, explication) {
+  clearInterval(timerQuiz);
+  const estCorrect = (index === correct);
+  if (estCorrect) scoreQuiz++;
+  revelerReponse(index, correct, explication);
+}
+
+function revelerReponse(indexChoisi, correct, explication) {
+  clearInterval(timerQuiz);
+  const btns = document.querySelectorAll('.quiz-btn-choix');
+  btns.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === correct) btn.classList.add('correct');
+    else if (i === indexChoisi && i !== correct) btn.classList.add('faux');
+    else btn.classList.add('revele');
+  });
+  const fb = document.getElementById('quiz-feedback');
+  const estCorrect = (indexChoisi === correct);
+  fb.className = 'quiz-feedback ' + (estCorrect ? 'correct' : 'faux') + ' visible';
+  fb.textContent = (estCorrect ? '✓ ' : '✗ ') + explication;
+  document.getElementById('quiz-btn-suivant').style.display = 'inline-flex';
+}
+
+function suivantQuestion() {
+  clearInterval(timerQuiz);
+  indexQuestion++;
+  if (indexQuestion >= questionsQuiz.length) {
+    afficherScore();
+  } else {
+    afficherQuestion();
+  }
+}
+
+function afficherScore() {
+  document.getElementById('quiz-prog').style.width = '100%';
+  document.getElementById('quiz-scene').style.display = 'none';
+  const score = document.getElementById('quiz-score');
+  score.classList.add('visible');
+  const total = questionsQuiz.length;
+  const pct = Math.round((scoreQuiz / total) * 100);
+  document.getElementById('score-bonnes').textContent = scoreQuiz;
+  document.getElementById('score-total').textContent = total;
+  document.getElementById('score-pct').textContent = pct;
+  document.getElementById('score-note').textContent = scoreQuiz + ' / ' + total;
+  let emoji = '🏆', mention = 'Excellent ! Maîtrise parfaite du sujet.';
+  if (pct < 50)      { emoji = '📖'; mention = 'Des révisions s\'imposent. Courage !'; }
+  else if (pct < 70) { emoji = '🌱'; mention = 'Des bases solides, mais encore à consolider.'; }
+  else if (pct < 90) { emoji = '⭐'; mention = 'Très bien ! Quelques points à approfondir.'; }
+  document.getElementById('score-emoji').textContent = emoji;
+  document.getElementById('score-mention').textContent = mention;
+}
+
+function relancerQuiz() { lancerQuiz(); }
+
+function nouveauQuiz() {
+  document.getElementById('quiz-scene-wrap').style.display = 'none';
+  document.getElementById('quiz-config').style.display = 'block';
+}
+
+function exporterQuizPDF() {
+  const lignes = questionsQuiz.map((q, i) => `
+    <h3>Question ${i+1}</h3>
+    <p><strong>${q.question}</strong></p>
+    <ul>${q.choix.map((c,j) => `<li${j===q.correct?' style="color:#065f46;font-weight:700"':''}>${String.fromCharCode(65+j)}. ${c}</li>`).join('')}</ul>
+    <p style="color:#4c1d95;font-style:italic">💡 ${q.explication}</p>
+  `).join('<hr>');
+  ouvrirImpression(`Quiz — ${sujetQuizActuel}`, lignes, []);
+  setTimeout(() => window.print(), 400);
+}
+
+// ══════════════════════════════════════
+//  ITEP · IME · ULIS
+// ══════════════════════════════════════
+let structureITEP = '';
+let moduleITEP = '';
+const profilsParType = {
+  ITEP: ['Troubles du comportement','Hyperactivité (TDAH)','Troubles anxieux','Comportements opposants','Traumatismes','Troubles de l\'attachement'],
+  IME:  ['DI légère','DI modérée','DI sévère / profonde','TSA (autisme)','Polyhandicap','Trisomie 21','Troubles du langage'],
+  ULIS: ['TSA','DI légère','Troubles dys (dyslexie, dyspraxie…)','Handicap moteur','Déficience auditive','Déficience visuelle','Autres BESOINS']
+};
+const modulesParType = {
+  ITEP: [
+    { icon:'📋', label:'Séquence pédagogique adaptée' },
+    { icon:'🧘', label:'Activité de régulation émotionnelle' },
+    { icon:'🎯', label:'Fiche d\'objectifs individualisée' },
+    { icon:'🗓️', label:'Emploi du temps visuel structuré' },
+    { icon:'📝', label:'Fiche d\'activité courte et guidée' },
+    { icon:'🤝', label:'Projet de groupe / médiation' },
+  ],
+  IME:  [
+    { icon:'📋', label:'Séquence pédagogique adaptée' },
+    { icon:'🖼️', label:'Support pictogrammes (PECS/Makaton)' },
+    { icon:'📏', label:'Apprentissage fonctionnel de la vie quotidienne' },
+    { icon:'🎨', label:'Activité sensorielle / motricité fine' },
+    { icon:'📁', label:'PIA — Projet Individualisé d\'Accompagnement' },
+    { icon:'🎵', label:'Séance musicothérapie / arts' },
+  ],
+  ULIS: [
+    { icon:'📋', label:'Séquence différenciée (inclusion partielle)' },
+    { icon:'📄', label:'Fiche de travail simplifiée / adaptée' },
+    { icon:'🔗', label:'Liaison avec le cours ordinaire' },
+    { icon:'📊', label:'Grille d\'évaluation adaptée' },
+    { icon:'🗣️', label:'Aide à la communication / FALC' },
+    { icon:'🗓️', label:'Planning de la semaine inclusive' },
+  ]
+};
+
+function selectionnerStructure(btn, type) {
+  structureITEP = type; moduleITEP = '';
+  document.querySelectorAll('.itep-tab').forEach(b => b.classList.remove('actif'));
+  btn.classList.add('actif');
+  document.querySelectorAll('.itep-contexte').forEach(c => c.classList.remove('visible'));
+  document.getElementById('ctx-' + type).classList.add('visible');
+
+  // Profils
+  const profilSec = document.getElementById('itep-profil-section');
+  profilSec.style.display = 'block';
+  const profilEl = document.getElementById('itep-profil-tags');
+  profilEl.innerHTML = profilsParType[type].map(p =>
+    `<span class="profil-tag" onclick="toggleProfilTag(this)">${p}</span>`
+  ).join('');
+
+  // Modules
+  const modSec = document.getElementById('itep-module-section');
+  modSec.style.display = 'block';
+  const modEl = document.getElementById('itep-modules-grille');
+  modEl.innerHTML = modulesParType[type].map((m, i) =>
+    `<div class="itep-module" onclick="selectionnerModuleITEP(this,'${m.label}')">
+      <span class="itep-module-icon">${m.icon}</span>${m.label}
+    </div>`
+  ).join('');
+
+  document.getElementById('itep-resultat').style.display = 'none';
+}
+
+function toggleProfilTag(el) { el.classList.toggle('actif'); }
+
+function selectionnerModuleITEP(el, label) {
+  document.querySelectorAll('.itep-module').forEach(m => m.classList.remove('actif'));
+  el.classList.add('actif');
+  moduleITEP = label;
+}
+
+async function genererRessourceITEP() {
+  if (!structureITEP) { notification('Sélectionnez d\'abord votre structure', 'erreur'); return; }
+  if (!moduleITEP)    { notification('Sélectionnez le type de ressource à créer', 'erreur'); return; }
+  const sujet = document.getElementById('itep-sujet').value.trim() || 'Apprentissages de base';
+  const age   = document.getElementById('itep-age').value;
+  const besoins = document.getElementById('itep-besoins').value.trim();
+  const profils = Array.from(document.querySelectorAll('.profil-tag.actif')).map(t => t.textContent).join(', ') || 'non précisés';
+
+  setChargeur('ch-itep', true);
+  document.getElementById('itep-resultat').style.display = 'none';
+
+  const invite = `Génère une ressource pédagogique adaptée pour un enseignant en ${structureITEP} :
+
+- Type de ressource : ${moduleITEP}
+- Sujet / thème : ${sujet}
+- Tranche d'âge : ${age}
+- Profil des élèves : ${profils}
+${besoins ? `- Contraintes / besoins spécifiques : ${besoins}` : ''}
+
+La ressource doit être :
+✓ Immédiatement utilisable en classe spécialisée
+✓ Adaptée aux capacités cognitives et émotionnelles du profil
+✓ Structurée avec des étapes courtes et claires
+✓ Avec des alternatives (oral, gestuel, pictogrammes si pertinent)
+✓ Incluant des conseils de posture professionnelle pour l'enseignant
+✓ Conforme aux recommandations HAS et aux pratiques probantes
+
+Utilise des titres (##), des listes claires, et des encadrés de conseils.`;
+
+  try {
+    const { texte, sources } = await appelClaudeWebSearch(invite,
+      `Tu es Proféthos, spécialiste de la pédagogie adaptée et des troubles du neurodéveloppement. Tu maîtrises les approches ABA, TEACCH, Snoezelen, FALC, Makaton, les recommandations HAS pour les TSA, la différenciation pédagogique en milieu spécialisé. Tes ressources sont précises, bienveillantes, directement utilisables. En français.`,
+      'ch-itep');
+    document.getElementById('rep-itep').innerHTML = md(texte);
+    document.getElementById('itep-resultat-titre').textContent = `${moduleITEP} — ${structureITEP} (${sujet})`;
+    document.getElementById('itep-resultat').style.display = 'block';
+    ajouterHistorique(`${moduleITEP} — ${structureITEP}`, 'ITEP/IME/ULIS', texte, sources);
+  } catch(e) {
+    document.getElementById('itep-resultat').style.display = 'block';
+    afficherErreur('rep-itep', e.message);
+  }
+  setChargeur('ch-itep', false);
+}
+
+// ══════════════════════════════════════
+//  PWA
+// ══════════════════════════════════════
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); deferredInstall = e;
+  document.getElementById('btn-installer').classList.add('visible');
+});
+async function installerPWA() {
+  if (!deferredInstall) return;
+  deferredInstall.prompt();
+  const { outcome } = await deferredInstall.userChoice;
+  if (outcome === 'accepted') { notification('✅ Proféthos installé !', 'succes'); document.getElementById('btn-installer').classList.remove('visible'); }
+  deferredInstall = null;
+}
+window.addEventListener('appinstalled', () => notification('✅ Proféthos installé comme application !', 'succes'));
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+
+// ══════════════════════════════════════
+//  INIT & RACCOURCIS CLAVIER
+// ══════════════════════════════════════
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') fermerImpression();
+  if (e.key === 'Enter' && e.target.id === 'q-recherche') lancerRecherche();
+});
+
+(async () => {
+  await ouvrirDB();
+  await afficherHistoriqueSidebar();
+  await majCompteurBiblio();
+})();
+</script>
+</body>
+</html>
